@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SERVING_AREA_GRID } from '@/data/landingData.js';
-import { ROUTES } from '@/routes/routeConfig.js';
 
 /**
  * Modern dark glassmorphic footer matching the exact FeeFlex layout.
@@ -97,47 +96,43 @@ export default function Footer({ onQuickSelectLocation, onOpenEnquiryModal, onSh
             <ul className="space-y-2.5 text-sm text-slate-400 mb-5">
               <li>
                 <Link
-                  to={ROUTES.PUBLIC.PRIVACY_POLICY}
+                  to="/privacy"
                   className="hover:text-sky-400 transition-colors"
                 >
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <a
-                  href="#footer"
-                  onClick={() => onShowToast('Terms of Service document opened.')}
+                <Link
+                  to="/terms"
                   className="hover:text-sky-400 transition-colors"
                 >
                   Terms of Service
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#footer"
-                  onClick={() => onShowToast('Refund & Cancellation Policy opened.')}
+                <Link
+                  to="/refund"
                   className="hover:text-sky-400 transition-colors"
                 >
                   Refund &amp; Cancellation
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#footer"
-                  onClick={() => onShowToast('Disclaimer notice opened.')}
+                <Link
+                  to="/disclaimer"
                   className="hover:text-sky-400 transition-colors"
                 >
                   Disclaimer
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#footer"
-                  onClick={() => onShowToast('Frequently Asked Questions opened.')}
+                <Link
+                  to="/faqs"
                   className="hover:text-sky-400 transition-colors"
                 >
                   FAQs
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
