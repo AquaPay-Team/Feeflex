@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ArrowUp,
@@ -38,6 +38,12 @@ const COMPLIANCE_LINKS = [
   { label: 'FAQs', to: '/faqs' },
 ];
 
+const PublicLayoutContext = createContext(null);
+
+export function usePublicLayout() {
+  return useContext(PublicLayoutContext);
+}
+
 /**
  * Shared public layout shell with FeeFlex logo navbar, mobile drawer, floating enquiry tab, and footer.
  */
@@ -48,6 +54,15 @@ export default function PublicLayout({ children }) {
   const [authMode, setAuthMode] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [toastMessage, setToastMessage] = useState('');
+  const [selectedLocation, setSelectedLocation] = useState('All Locations');
+
+  const layoutContextValue = {
+    openEnquiryModal: () => setEnquiryOpen(true),
+    openAuthModal: (mode) => setAuthMode(mode || 'signup'),
+    showToast: (msg) => setToastMessage(msg),
+    selectedLocation,
+    setSelectedLocation,
+  };
 
   const handleNewsletterSubmit = (event) => {
     event.preventDefault();
@@ -181,7 +196,9 @@ export default function PublicLayout({ children }) {
         )}
       </header>
 
-      <div className="flex-1">{children}</div>
+      <PublicLayoutContext.Provider value={layoutContextValue}>
+        <div className="flex-1">{children}</div>
+      </PublicLayoutContext.Provider>
 
       {/* Right-edge sticky Enquiry for Tuition trigger (desktop vertical tab + mobile pill) */}
       <button
