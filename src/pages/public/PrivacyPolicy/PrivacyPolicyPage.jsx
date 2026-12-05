@@ -14,13 +14,40 @@ import {
   UserCheck,
   UserCog,
 } from 'lucide-react';
-import Reveal from '@/components/common/Reveal.jsx';
 
 const TRUST_METRICS = [
-  { value: '256-Bit', label: 'SSL Encryption', icon: Lock },
-  { value: '100%', label: 'GDPR Compliant', icon: ShieldCheck },
-  { value: 'Zero', label: 'Data Selling', icon: EyeOff },
-  { value: 'Secure', label: 'User Control', icon: SlidersHorizontal },
+  {
+    value: '256-Bit',
+    label: 'SSL Encryption',
+    icon: Lock,
+    topLine: 'from-blue-500 to-indigo-500',
+    iconWrap: 'bg-blue-50/90 text-blue-600 ring-blue-600/15',
+    cardHover: 'hover:ring-blue-500/20',
+  },
+  {
+    value: '100%',
+    label: 'GDPR Compliant',
+    icon: ShieldCheck,
+    topLine: 'from-emerald-500 to-teal-500',
+    iconWrap: 'bg-emerald-50/90 text-emerald-600 ring-emerald-600/15',
+    cardHover: 'hover:ring-emerald-500/20',
+  },
+  {
+    value: 'Zero',
+    label: 'Data Selling',
+    icon: EyeOff,
+    topLine: 'from-indigo-500 to-violet-500',
+    iconWrap: 'bg-indigo-50/90 text-indigo-600 ring-indigo-600/15',
+    cardHover: 'hover:ring-indigo-500/20',
+  },
+  {
+    value: 'Secure',
+    label: 'User Control',
+    icon: SlidersHorizontal,
+    topLine: 'from-sky-500 to-blue-500',
+    iconWrap: 'bg-sky-50/90 text-sky-600 ring-sky-600/15',
+    cardHover: 'hover:ring-sky-500/20',
+  },
 ];
 
 const PRIVACY_SAFEGUARDS = [
@@ -46,23 +73,23 @@ const PRIVACY_SAFEGUARDS = [
 
 const GRIEVANCE_DETAILS = [
   {
-    label: 'DESIGNATED DESK',
+    label: 'Designated Desk',
     value: 'Grievance & Compliance Officer',
     icon: UserCog,
   },
   {
-    label: 'TARGET RESOLUTION TIME',
+    label: 'Target Resolution Time',
     value: 'Within 24 to 48 Hours',
     icon: Clock,
   },
   {
-    label: 'GRIEVANCE EMAIL ID',
+    label: 'Grievance Email ID',
     value: 'support@nexasofttechnology.com',
     href: 'mailto:support@nexasofttechnology.com',
     icon: Mail,
   },
   {
-    label: 'DIRECT ESCALATION HELPLINE',
+    label: 'Direct Escalation Helpline',
     value: '+91 7567574758',
     href: 'tel:+917567574758',
     icon: Phone,
@@ -70,7 +97,7 @@ const GRIEVANCE_DETAILS = [
 ];
 
 /**
- * FeeFlex Privacy Policy & Compliance page styled consistently with the rest of the application.
+ * FeeFlex Privacy Policy & Compliance page matching the Services and Tutors glassmorphic theme.
  */
 export default function PrivacyPolicyPage() {
   useEffect(() => {
@@ -78,166 +105,243 @@ export default function PrivacyPolicyPage() {
   }, []);
 
   return (
-    <div className="pt-4 pb-12 px-3 sm:px-5 max-w-[1440px] mx-auto space-y-6">
-      {/* Glassmorphic Header Card matching Home sections */}
-      <Reveal variant="fade-up">
-        <section className="rounded-1xl bg-white/75 backdrop-blur-2xl border border-slate-200/90 shadow-[0_18px_48px_-16px_rgba(1,41,84,0.1)] p-8 sm:p-12 lg:p-14 text-center relative overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#012954]/50 to-transparent"
-          />
+    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-gradient-to-br from-slate-100 via-blue-50/50 to-indigo-50/60 pb-16">
+      {/* Subtle ambient mesh washes matching Tutors & Services pages */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-blue-200/35 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-40 right-0 h-[420px] w-[420px] rounded-full bg-indigo-200/30 blur-3xl"
+      />
 
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFFFF]/[0.06] border border-[#FFFFFF]/15 text-[#012954] text-xs font-semibold mb-4">
-            <ShieldCheck size={15} strokeWidth={2} aria-hidden="true" />
-            <span>Legal &amp; Data Protection</span>
-          </div>
+      {/* Light Glass Hero Banner matching ServicesPage & TutorsPage */}
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-white/75 backdrop-blur-xl">
+        <img
+          src="/images/services-hero-bg.svg"
+          alt=""
+          aria-hidden="true"
+          className="animate-services-bg pointer-events-none absolute inset-0 h-full w-full object-cover object-right select-none motion-reduce:animate-none"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-transparent"
+        />
 
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Privacy Policy
-          </h1>
-
-          <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Your privacy is paramount. Learn how FeeFlex Education, managed by{' '}
-            <span className="font-semibold text-slate-800">Nexasoft Technologies Pvt Ltd</span>,
-            gathers, manages, safeguards, and respects your data parameters across our portal.
-          </p>
-        </section>
-      </Reveal>
-
-      {/* 4 Security & Trust Highlight Cards with crisp borders */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-3">
-        {TRUST_METRICS.map((item, idx) => {
-          const Icon = item.icon;
-          return (
-            <Reveal key={item.label} variant="fade-scale" delay={idx * 70}>
-              <div className="group h-full rounded-2xl bg-white/75 backdrop-blur-xl border border-slate-90/90 hover:border-[#012954]/30 shadow-[0_10px_28px_-12px_rgba(15,23,42,0.07)] hover:shadow-[0_18px_40px_-14px_rgba(1,41,84,0.14)] p-6 sm:p-7 text-center flex flex-col items-center justify-center transition-all duration-200 hover:-translate-y-1 hover:bg-white">
-                <span className="w-10 h-10 rounded-xl bg-[#FFFFFF]/[0.07] text-[#012954] flex items-center justify-center mb-3.5 transition-colors duration-100 group-hover:bg-[#012954] group-hover:text-white">
-                  <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
-                </span>
-                <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#012954] tracking-tight">
-                  {item.value}
-                </p>
-                <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
-                  {item.label}
-                </p>
-              </div>
-            </Reveal>
-          );
-        })}
-      </div>
-
-      {/* Data Protection Philosophy & Privacy Safeguards */}
-      <Reveal variant="fade-up" delay={80}>
-        <section className="rounded-3xl bg-white/75 backdrop-blur-2xl border border-slate-200/90 shadow-[0_18px_48px_-16px_rgba(1,41,84,0.08)] p-6 sm:p-10 lg:p-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-            <div className="lg:col-span-7 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-10 h-10 rounded-xl bg-[#012954]/[0.07] text-[#012954] flex items-center justify-center shrink-0">
-                    <FileText size={18} strokeWidth={1.9} aria-hidden="true" />
-                  </span>
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                    Data Protection Philosophy
-                  </h2>
-                </div>
-                <div className="w-12 h-1 rounded-full bg-[#012954] mb-6" />
-
-                <div className="space-y-4 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                  <p>
-                    At FeeFlex Education (a brand of Nexasoft Technologies Pvt Ltd), we recognize that academic directory platforms handle deeply personal parameters—including identity credentials, qualification sheets, contact maps, and explicit tuition ledger logs. We treat this data as highly confidential operational assets that belong entirely to the user.
-                  </p>
-                  <p>
-                    We exclusively collect details required to establish clean matches between students and verified instructional centers. This includes name, educational requirements, communication lines, and localized geography details. No transactional or billing card logs are directly structured onto our baseline hardware nodes; everything handles through bank-grade settlement partners managed by Nexasoft Technologies Pvt Ltd.
-                  </p>
-                </div>
-              </div>
+        <div className="relative mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-wider text-indigo-700 uppercase">
+              <span aria-hidden="true" className="h-0.5 w-5 rounded-full bg-indigo-600" />
+              <span>Legal &amp; Data Protection</span>
             </div>
 
-            <div className="lg:col-span-5 space-y-4">
-              <div className="flex items-center gap-2.5 mb-2">
-                <Shield size={18} strokeWidth={2} className="text-[#012954]" aria-hidden="true" />
-                <h3 className="font-display text-lg font-bold text-[#012954]">
+            <h1 className="mt-3 font-display text-[32px] leading-tight font-bold tracking-tight text-slate-900 sm:text-[40px]">
+              Privacy Policy
+            </h1>
+
+            <p className="mt-2.5 text-[14px] leading-relaxed text-slate-600 sm:text-[16px]">
+              Your privacy is paramount. Learn how FeeFlex Education, managed by{' '}
+              <strong className="font-semibold text-slate-900">
+                Nexasoft Technologies Pvt Ltd
+              </strong>
+              , gathers, manages, safeguards, and respects your data parameters across our portal.
+            </p>
+
+            <div className="mt-5 inline-flex flex-wrap items-center divide-y divide-slate-300/70 rounded-lg border border-slate-300/70 bg-white/45 backdrop-blur-xs sm:divide-x sm:divide-y-0">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] text-slate-700 tabular-nums">
+                <Lock className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
+                <span>
+                  <strong className="font-semibold text-slate-900">256-Bit</strong> SSL Encryption
+                </span>
+              </div>
+
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] text-slate-700">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                <span>GDPR Compliant &amp; Zero Data Selling</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main 1440px Content Container */}
+      <div className="relative mx-auto max-w-[1440px] space-y-6 px-4 pt-6 sm:px-6 lg:px-8">
+        {/* 4 Security & Trust Highlight Cards */}
+        <section aria-label="Privacy protection highlights" className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          {TRUST_METRICS.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <article
+                key={item.label}
+                style={{ animationDelay: `${Math.min(idx * 60, 240)}ms` }}
+                className={`animate-card-reveal group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/90 bg-white/80 p-5 shadow-[0_8px_28px_rgb(15,23,42,0.04)] ring-1 ring-slate-900/5 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-[0_18px_36px_-12px_rgba(37,99,235,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6 ${item.cardHover}`}
+              >
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-75 transition-opacity group-hover:opacity-100 ${item.topLine}`}
+                />
+                <div className="flex items-center justify-between gap-3">
+                  <div
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ${item.iconWrap}`}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                </div>
+                <div className="mt-4">
+                  <p className="font-display text-[22px] leading-tight font-bold tracking-tight text-slate-900 sm:text-[26px]">
+                    {item.value}
+                  </p>
+                  <p className="mt-1 text-[13px] font-medium text-slate-600">
+                    {item.label}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
+        {/* Data Protection Philosophy & Privacy Safeguards Bento Card */}
+        <article className="animate-card-reveal group relative overflow-hidden rounded-2xl border border-white/90 bg-white/80 p-6 shadow-[0_8px_28px_rgb(15,23,42,0.04)] ring-1 ring-slate-900/5 backdrop-blur-xl transition-all duration-300 ease-out hover:bg-white/95 hover:ring-blue-500/20 sm:p-8">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 opacity-75 transition-opacity group-hover:opacity-100"
+          />
+
+          <div className="flex flex-col gap-4 border-b border-slate-200/70 pb-5 sm:flex-row sm:items-center">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50/90 text-blue-600 ring-1 ring-blue-600/15">
+              <FileText className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-display text-[22px] leading-snug font-bold tracking-tight text-slate-900 sm:text-[24px]">
+                Data Protection Philosophy
+              </h2>
+              <p className="mt-0.5 text-[13px] font-medium text-blue-700">
+                Minimal collection, strict confidentiality, and bank-grade settlement isolation
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-4 text-[14px] leading-relaxed text-slate-600 sm:text-[15px] lg:col-span-7">
+              <p>
+                At FeeFlex Education (a brand of Nexasoft Technologies Pvt Ltd), we recognize that
+                academic directory platforms handle deeply personal parameters—including identity
+                credentials, qualification sheets, contact maps, and explicit tuition ledger logs.
+                We treat this data as highly confidential operational assets that belong entirely
+                to the user.
+              </p>
+              <p>
+                We exclusively collect details required to establish clean matches between students
+                and verified instructional centers. This includes name, educational requirements,
+                communication lines, and localized geography details. No transactional or billing
+                card logs are directly structured onto our baseline hardware nodes; everything
+                handles through bank-grade settlement partners managed by Nexasoft Technologies Pvt
+                Ltd.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="mb-4 flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50/90 text-indigo-600 ring-1 ring-indigo-600/15">
+                  <Shield className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <h3 className="font-display text-[17px] font-bold text-slate-900">
                   Privacy Safeguards
                 </h3>
               </div>
 
-              {PRIVACY_SAFEGUARDS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="group rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/90 hover:border-[#012954]/30 p-4 sm:p-5 transition-all duration-200"
-                  >
-                    <div className="flex items-start gap-3.5">
-                      <span className="w-9 h-9 rounded-xl bg-[#012954]/[0.07] text-[#012954] flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200 group-hover:bg-[#012954] group-hover:text-white">
-                        <Icon size={16} strokeWidth={1.9} aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h4 className="font-display text-sm sm:text-base font-bold text-slate-900">
-                          {item.title}
-                        </h4>
-                        <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                          {item.description}
-                        </p>
+              <div className="space-y-3">
+                {PRIVACY_SAFEGUARDS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 transition-colors hover:border-indigo-200/80 hover:bg-white"
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50/90 text-indigo-600 ring-1 ring-indigo-600/15">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <h4 className="font-display text-[14px] font-semibold text-slate-900">
+                            {item.title}
+                          </h4>
+                          <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
+                            {item.description}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </section>
-      </Reveal>
+        </article>
 
-      {/* Grievance Redressal Mechanism */}
-      <Reveal variant="fade-up" delay={120}>
-        <section className="rounded-3xl bg-white/75 backdrop-blur-2xl border border-slate-200/90 shadow-[0_18px_48px_-16px_rgba(1,41,84,0.08)] p-6 sm:p-10 lg:p-12">
-          <div className="max-w-3xl">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#012954]/80">
-              Compliance &amp; Support
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1.5">
-              Grievance Redressal Mechanism
-            </h2>
-            <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-              In accordance with applicable Information Technology Rules and Data Protection Regulations, if you have any questions, concerns, or complaints regarding data privacy, account security, or platform compliance, you may directly contact the Grievance Officer at Nexasoft Technologies Pvt Ltd.
-            </p>
+        {/* Grievance Redressal Mechanism Bento Card */}
+        <article className="animate-card-reveal group relative overflow-hidden rounded-2xl border border-white/90 bg-white/80 p-6 shadow-[0_8px_28px_rgb(15,23,42,0.04)] ring-1 ring-slate-900/5 backdrop-blur-xl transition-all duration-300 ease-out hover:bg-white/95 hover:ring-emerald-500/20 sm:p-8">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 opacity-75 transition-opacity group-hover:opacity-100"
+          />
+
+          <div className="flex flex-col gap-4 border-b border-slate-200/70 pb-5 sm:flex-row sm:items-center">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50/90 text-emerald-600 ring-1 ring-emerald-600/15">
+              <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-display text-[22px] leading-snug font-bold tracking-tight text-slate-900 sm:text-[24px]">
+                Grievance Redressal Mechanism
+              </h2>
+              <p className="mt-0.5 text-[13px] font-medium text-emerald-700">
+                Dedicated compliance escalation &amp; user support channel
+              </p>
+            </div>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <p className="mt-5 max-w-3xl text-[14px] leading-relaxed text-slate-600 sm:text-[15px]">
+            In accordance with applicable Information Technology Rules and Data Protection
+            Regulations, if you have any questions, concerns, or complaints regarding data privacy,
+            account security, or platform compliance, you may directly contact the Grievance Officer
+            at Nexasoft Technologies Pvt Ltd.
+          </p>
+
+          <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {GRIEVANCE_DETAILS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.label}
-                  className="group rounded-2xl bg-slate-50/75 hover:bg-white border border-slate-200/90 hover:border-[#012954]/30 p-5 flex items-center gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(1,41,84,0.12)]"
+                  className="flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 transition-colors hover:border-blue-200/80 hover:bg-white"
                 >
-                  <span className="w-11 h-11 rounded-xl bg-[#012954]/[0.07] text-[#012954] flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:bg-[#012954] group-hover:text-white">
-                    <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
-                  </span>
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50/90 text-emerald-600 ring-1 ring-emerald-600/15">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                    <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                       {item.label}
-                    </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="mt-1 inline-block font-display text-sm sm:text-base font-bold text-[#012954] hover:underline break-all"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="mt-1 font-display text-sm sm:text-base font-bold text-[#012954]">
-                        {item.value}
-                      </p>
-                    )}
+                    </dt>
+                    <dd className="mt-1 text-[14px] font-semibold text-slate-900 break-words sm:text-[15px]">
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="text-blue-700 transition-colors hover:text-blue-800 hover:underline"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        item.value
+                      )}
+                    </dd>
                   </div>
                 </div>
               );
             })}
-          </div>
-        </section>
-      </Reveal>
-    </div>
+          </dl>
+        </article>
+      </div>
+    </main>
   );
 }
