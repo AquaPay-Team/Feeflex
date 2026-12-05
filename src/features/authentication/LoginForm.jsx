@@ -2,32 +2,22 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Building2,
   CheckCircle2,
   Eye,
   EyeOff,
-  GraduationCap,
   KeyRound,
   Lock,
   Mail,
-  Users,
 } from 'lucide-react';
 import { usePublicLayout } from '@/layouts/PublicLayout';
-
-const ROLES = [
-  { id: 'Student / Parent', label: 'Student / Parent', icon: Users },
-  { id: 'Tutor', label: 'Tutor', icon: GraduationCap },
-  { id: 'Coaching Institute', label: 'Institute', icon: Building2 },
-];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Clean, modern role-aware FeeFlex login form with password toggle and inline recovery.
+ * Clean, modern FeeFlex login form with password toggle and inline recovery.
  */
 export default function LoginForm() {
   const { showToast } = usePublicLayout() || {};
-  const [role, setRole] = useState(ROLES[0].id);
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
@@ -57,9 +47,9 @@ export default function LoginForm() {
     }
 
     setErrors({});
-    setSignedInUser({ role, identifier: trimmed, rememberMe });
+    setSignedInUser({ identifier: trimmed, rememberMe });
     setPassword('');
-    showToast?.(`Signed in as ${trimmed} (${role}).`);
+    showToast?.(`Signed in as ${trimmed}.`);
   };
 
   const handleForgotSubmit = (event) => {
@@ -90,7 +80,7 @@ export default function LoginForm() {
                 Welcome back, {signedInUser.identifier}
               </p>
               <p className="text-[12px] text-slate-600">
-                Role: {signedInUser.role} • Portal session verified.
+                Portal session verified.
               </p>
             </div>
           </div>
@@ -105,36 +95,6 @@ export default function LoginForm() {
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
-        {/* Clean Role Pill Selector */}
-        <div>
-          <p className="mb-2 text-[13px] font-medium text-slate-700">Continue as</p>
-          <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-100/90 p-1">
-            {ROLES.map((item) => {
-              const Icon = item.icon;
-              const isSelected = role === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setRole(item.id)}
-                  aria-pressed={isSelected}
-                  className={`flex h-10 items-center justify-center gap-2 rounded-lg px-2.5 text-[13px] font-medium transition-all ${
-                    isSelected
-                      ? 'bg-white text-[#012954] shadow-xs ring-1 ring-slate-200/80'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <Icon
-                    className={`h-4 w-4 shrink-0 ${isSelected ? 'text-blue-600' : 'text-slate-400'}`}
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Email or Mobile */}
         <div>
           <label

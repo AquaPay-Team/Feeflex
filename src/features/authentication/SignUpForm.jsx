@@ -2,39 +2,15 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Building2,
   CheckCircle2,
   Eye,
   EyeOff,
-  GraduationCap,
   Lock,
   Mail,
   Phone,
   User,
-  Users,
 } from 'lucide-react';
 import { usePublicLayout } from '@/layouts/PublicLayout';
-
-const ROLES = [
-  {
-    id: 'Student / Parent',
-    label: 'Student / Parent',
-    hint: 'Find tutors & track fees',
-    icon: Users,
-  },
-  {
-    id: 'Tutor',
-    label: 'Tutor',
-    hint: 'Teach & get verified',
-    icon: GraduationCap,
-  },
-  {
-    id: 'Coaching Institute',
-    label: 'Institute',
-    hint: 'Manage batches & ledgers',
-    icon: Building2,
-  },
-];
 
 const LEARNING_TRACKS = [
   'Class I–V Foundation',
@@ -58,16 +34,14 @@ function getPasswordStrength(pw) {
 }
 
 /**
- * Clean, role-aware FeeFlex Sign Up form designed for Students, Parents, Tutors, and Institutes.
+ * Clean FeeFlex Sign Up form with password strength feedback and validation.
  */
 export default function SignUpForm() {
   const { showToast } = usePublicLayout() || {};
-  const [role, setRole] = useState(ROLES[0].id);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [mobile, setMobile] = useState('');
   const [learningTrack, setLearningTrack] = useState(LEARNING_TRACKS[2]);
-  const [subjectOrCity, setSubjectOrCity] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -82,7 +56,7 @@ export default function SignUpForm() {
     const cleanMobile = mobile.replace(/\D/g, '');
 
     if (fullName.trim().length < 2) {
-      nextErrors.fullName = 'Please enter your full name or institute name.';
+      nextErrors.fullName = 'Please enter your full name.';
     }
     if (!EMAIL_PATTERN.test(email.trim())) {
       nextErrors.email = 'Please enter a valid email address.';
@@ -104,13 +78,12 @@ export default function SignUpForm() {
 
     setErrors({});
     setCreatedAccount({
-      role,
       fullName: fullName.trim(),
       email: email.trim(),
-      detail: role === 'Student / Parent' ? learningTrack : subjectOrCity.trim(),
+      detail: learningTrack,
     });
     setPassword('');
-    showToast?.(`Account created for ${fullName.trim()} (${role}).`);
+    showToast?.(`Account created for ${fullName.trim()}.`);
   };
 
   return (
@@ -131,7 +104,7 @@ export default function SignUpForm() {
                 Welcome to FeeFlex, {createdAccount.fullName}
               </p>
               <p className="text-[12px] text-slate-600">
-                {createdAccount.role} account created ({createdAccount.email}).
+                Account created for {createdAccount.email} ({createdAccount.detail}).
               </p>
             </div>
           </div>
@@ -146,47 +119,6 @@ export default function SignUpForm() {
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        {/* Role Cards */}
-        <div>
-          <p className="mb-2 text-[13px] font-medium text-slate-700">
-            Select your account type
-          </p>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            {ROLES.map((item) => {
-              const Icon = item.icon;
-              const isSelected = role === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setRole(item.id)}
-                  aria-pressed={isSelected}
-                  className={`flex flex-col items-start rounded-xl border p-3 text-left transition-all ${
-                    isSelected
-                      ? 'border-blue-600 bg-blue-50/75 ring-1 ring-blue-600/20'
-                      : 'border-slate-200 bg-slate-50/50 hover:bg-white'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <Icon
-                      className={`h-4 w-4 ${isSelected ? 'text-blue-600' : 'text-slate-500'}`}
-                      aria-hidden="true"
-                    />
-                    <span
-                      className={`text-[13px] font-semibold ${
-                        isSelected ? 'text-[#012954]' : 'text-slate-900'
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                  </div>
-                  <span className="mt-1 text-[11px] text-slate-500">{item.hint}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Name & Mobile */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -194,7 +126,7 @@ export default function SignUpForm() {
               htmlFor="signup-name"
               className="mb-1.5 block text-[13px] font-medium text-slate-700"
             >
-              {role === 'Coaching Institute' ? 'Institute / Contact Name' : 'Full Name'}
+              Full Name
             </label>
             <div className="relative">
               <User
@@ -209,11 +141,7 @@ export default function SignUpForm() {
                   setFullName(e.target.value);
                   if (errors.fullName) setErrors((p) => ({ ...p, fullName: '' }));
                 }}
-                placeholder={
-                  role === 'Coaching Institute'
-                    ? 'e.g. Apex Learning Center'
-                    : 'e.g. Aarav Sharma'
-                }
+                placeholder="e.g. Aarav Sharma"
                 aria-invalid={Boolean(errors.fullName)}
                 aria-describedby={errors.fullName ? 'signup-name-err' : undefined}
                 className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 pr-3.5 pl-10 text-[14px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
@@ -298,45 +226,26 @@ export default function SignUpForm() {
             )}
           </div>
 
-          {role === 'Student / Parent' ? (
-            <div>
-              <label
-                htmlFor="signup-track"
-                className="mb-1.5 block text-[13px] font-medium text-slate-700"
-              >
-                Class / Learning Goal
-              </label>
-              <select
-                id="signup-track"
-                value={learningTrack}
-                onChange={(e) => setLearningTrack(e.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 text-[14px] text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
-              >
-                {LEARNING_TRACKS.map((track) => (
-                  <option key={track} value={track}>
-                    {track}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : (
-            <div>
-              <label
-                htmlFor="signup-focus"
-                className="mb-1.5 block text-[13px] font-medium text-slate-700"
-              >
-                {role === 'Tutor' ? 'Primary Subject & City' : 'Institute City / Zone'}
-              </label>
-              <input
-                id="signup-focus"
-                type="text"
-                value={subjectOrCity}
-                onChange={(e) => setSubjectOrCity(e.target.value)}
-                placeholder={role === 'Tutor' ? 'e.g. Physics, Delhi' : 'e.g. Gurgaon'}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
-              />
-            </div>
-          )}
+          <div>
+            <label
+              htmlFor="signup-track"
+              className="mb-1.5 block text-[13px] font-medium text-slate-700"
+            >
+              Class / Learning Goal
+            </label>
+            <select
+              id="signup-track"
+              value={learningTrack}
+              onChange={(e) => setLearningTrack(e.target.value)}
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 text-[14px] text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
+            >
+              {LEARNING_TRACKS.map((track) => (
+                <option key={track} value={track}>
+                  {track}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {/* Password & 3-Segment Strength Meter */}
