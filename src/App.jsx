@@ -16,6 +16,8 @@ import ContactPage from '@/pages/public/Contact/ContactPage';
 import AboutPage from '@/pages/public/About/AboutPage';
 import InfoPage from '@/pages/public/StaticInfo/InfoPage';
 import PrivacyPolicyPage from '@/pages/public/PrivacyPolicy/PrivacyPolicyPage';
+import SignUpPage from '@/pages/auth/Register/SignUpPage';
+import LoginPage from '@/pages/auth/Login/LoginPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -55,8 +57,9 @@ export default function App() {
           <Route path="/refund" element={<InfoPage pageKey="refund" />} />
           <Route path="/disclaimer" element={<InfoPage pageKey="disclaimer" />} />
           <Route path="/faqs" element={<InfoPage pageKey="faqs" />} />
-
-          {/* Fallback */}
+          <Route path="/signup" element={<SignUpPage />} />
+          <Route path="/register" element={<SignUpPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="*" element={<Navigate to="/tutors" replace />} />
         </Routes>
       </PublicLayout>
