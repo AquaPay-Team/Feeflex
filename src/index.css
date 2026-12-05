@@ -143,3 +143,245 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* HomePage animations and glassmorphic utilities */
+@keyframes heroBadgeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroTitleIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroSubIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes glassSheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@keyframes textGlowSlide {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes lineExpand {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reviewSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes reviewsMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-hero-badge {
+  animation: heroBadgeIn 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-title {
+  animation: heroTitleIn 650ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.animate-hero-sub {
+  animation: heroSubIn 650ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 22s linear infinite;
+}
+
+.ticker-wrapper:hover .animate-ticker {
+  animation-play-state: paused;
+}
+
+.animate-reviews-marquee {
+  display: flex;
+  width: max-content;
+  animation: reviewsMarquee 42s linear infinite;
+}
+
+.reviews-marquee-wrapper:hover .animate-reviews-marquee,
+.reviews-marquee-wrapper:focus-within .animate-reviews-marquee {
+  animation-play-state: paused;
+}
+
+.animate-glass-sheen {
+  animation: glassSheen 4.5s ease-in-out infinite;
+}
+
+.animate-text-shimmer {
+  background-size: 200% auto;
+  animation: textGlowSlide 6s ease infinite;
+}
+
+.animate-line-expand {
+  transform-origin: center;
+  animation: lineExpand 650ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.animate-review-in {
+  animation: reviewSlideIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    0 12px 32px -10px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 16px 40px -14px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+}
+
+.glass-card-elevated {
+  background: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 24px 56px -16px rgba(15, 23, 42, 0.1),
+    0 4px 16px -4px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
+}
+
+.glass-card-hover {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow:
+    0 26px 52px -12px rgba(1, 41, 84, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: all 0.2s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #012954;
+  box-shadow: 0 0 0 4px rgba(1, 41, 84, 0.12);
+}
+
+.btn-primary-gradient {
+  background-color: #012954;
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 25px -5px rgba(1, 41, 84, 0.35);
+}
+
+.btn-primary-gradient:hover {
+  background-color: #023870;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -5px rgba(1, 41, 84, 0.45);
+}
+
+.vertical-writing {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
