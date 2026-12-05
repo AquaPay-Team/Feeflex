@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Award,
   GraduationCap,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 import Reveal from '@/components/common/Reveal.jsx';
 import CustomSelect from '@/components/forms/CustomSelect.jsx';
-import { SAMPLE_TUTORS, SEARCH_OPTIONS } from '@/data/landingData.js';
+import { SEARCH_OPTIONS } from '@/data/landingData.js';
 
 const POPULAR_CHIPS = [
   { label: 'Class XI-XII', category: 'Home Tuition', location: '' },
@@ -26,46 +27,36 @@ const FEE_OPTIONS = SEARCH_OPTIONS.feeRanges.map((range) => ({
 }));
 
 /**
- * Unified pill-bar tutor search section with custom styled dropdowns and instant match drawer.
+ * Unified pill-bar tutor search section that redirects to the Tutors directory page.
  *
  * @param {object} props
  * @param {string} props.selectedLocation
  * @param {(location: string) => void} props.onLocationChange
- * @param {(subject?: string) => void} props.onOpenEnquiryModal
- * @param {(message: string) => void} props.onShowToast
  */
 export default function TutorSearchSection({
   selectedLocation,
   onLocationChange,
-  onOpenEnquiryModal,
-  onShowToast,
 }) {
+  const navigate = useNavigate();
   const [category, setCategory] = useState('');
   const [qualification, setQualification] = useState('');
   const [location, setLocation] = useState(selectedLocation || '');
   const [fee, setFee] = useState('Any Fee');
-  const [results, setResults] = useState(null);
-  const [summaryText, setSummaryText] = useState('');
 
   useEffect(() => {
     setLocation(selectedLocation || '');
   }, [selectedLocation]);
 
-  const runSearch = (nextCategory, nextLocation, nextFee) => {
-    const catLabel = nextCategory || 'All Categories';
-    const filtered = SAMPLE_TUTORS.filter((t) => !nextLocation || t.location === nextLocation);
-    const displayList = filtered.length > 0 ? filtered : SAMPLE_TUTORS.slice(0, 3);
-
-    setSummaryText(
-      `Verified Tutors for ${catLabel}${nextLocation ? ` in ${nextLocation}` : ''} (${nextFee})`
-    );
-    setResults(displayList);
-    onShowToast(`Found ${displayList.length} verified tutors matching your preferences!`);
+  const navigateToTutors = (nextLocation) => {
+    const targetUrl = nextLocation
+      ? `/tutors?city=${encodeURIComponent(nextLocation)}`
+      : '/tutors';
+    navigate(targetUrl);
   };
 
   const handleTutorSearch = (event) => {
     event.preventDefault();
-    runSearch(category, location, fee);
+    navigateToTutors(location);
   };
 
   const handlePopularClick = (chip) => {
@@ -74,7 +65,7 @@ export default function TutorSearchSection({
     setCategory(nextCat);
     setLocation(nextLoc);
     onLocationChange(nextLoc);
-    runSearch(nextCat || chip.label, nextLoc, fee);
+    navigateToTutors(nextLoc);
   };
 
   return (
@@ -168,54 +159,6 @@ export default function TutorSearchSection({
           ))}
         </div>
 
-        {/* Interactive Search Results Drawer */}
-        {results && (
-          <div className="mt-8 pt-8 border-t border-slate-200/80 text-left animate-fadeIn">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#012954]">
-                  Instant Match Results
-                </span>
-                <h3 className="font-display text-lg font-bold text-slate-900">{summaryText}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setResults(null)}
-                className="text-xs font-semibold text-slate-500 hover:text-slate-800 self-start sm:self-auto cursor-pointer"
-              >
-                Clear Results ✕
-              </button>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {results.map((t, idx) => (
-                <div
-                  key={t.name}
-                  style={{ animationDelay: `${idx * 75}ms` }}
-                  className="animate-pop-in glass-card glass-card-hover p-4 rounded-2xl flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold text-[#012954]">{t.location}</span>
-                      <span className="text-xs font-bold text-amber-500">★ {t.rating}</span>
-                    </div>
-                    <h4 className="font-display font-bold text-base text-slate-900">{t.name}</h4>
-                    <p className="text-xs text-slate-600 mt-0.5">{t.subject}</p>
-                    <p className="text-[11px] text-slate-400 mt-1">
-                      {t.qual} • {t.fee}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenEnquiryModal(`${t.subject} with ${t.name}`)}
-                    className="mt-4 w-full py-2 rounded-xl bg-[#012954]/10 hover:bg-[#012954] text-[#012954] hover:text-white text-xs font-semibold transition-all cursor-pointer"
-                  >
-                    Book Free Demo
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

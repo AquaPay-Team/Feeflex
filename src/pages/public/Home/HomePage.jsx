@@ -16,7 +16,6 @@ export default function HomePage() {
   const {
     openEnquiryModal,
     openAuthModal,
-    showToast,
     selectedLocation,
     setSelectedLocation,
   } = usePublicLayout();
@@ -29,8 +28,6 @@ export default function HomePage() {
       <TutorSearchSection
         selectedLocation={selectedLocation}
         onLocationChange={setSelectedLocation}
-        onOpenEnquiryModal={openEnquiryModal}
-        onShowToast={showToast}
       />
 
       <TutorProcessSection onOpenAuthModal={openAuthModal} />

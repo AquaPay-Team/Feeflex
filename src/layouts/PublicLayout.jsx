@@ -9,7 +9,6 @@ import {
   X,
 } from 'lucide-react';
 import { SERVING_AREAS } from '@/data/tutorsData';
-import EnquiryModal from '@/features/tutor-discovery/EnquiryModal';
 import Toast from '@/components/feedback/Toast';
 
 const NAV_ITEMS = [
@@ -49,13 +48,12 @@ export function usePublicLayout() {
 export default function PublicLayout({ children }) {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [toastMessage, setToastMessage] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('All Locations');
 
   const layoutContextValue = {
-    openEnquiryModal: () => setEnquiryOpen(true),
+    openEnquiryModal: () => navigate('/signup'),
     openAuthModal: (mode) => navigate(mode === 'login' ? '/login' : '/signup'),
     showToast: (msg) => setToastMessage(msg),
     selectedLocation,
@@ -205,7 +203,7 @@ export default function PublicLayout({ children }) {
       {/* Right-edge sticky Enquiry for Tuition trigger (desktop vertical tab + mobile pill) */}
       <button
         type="button"
-        onClick={() => setEnquiryOpen(true)}
+        onClick={() => navigate('/signup')}
         className="fixed top-1/2 right-0 z-30 hidden -translate-y-1/2 items-center gap-2 rounded-l-xl bg-slate-900 px-3 py-4 text-[13px] font-semibold tracking-wide text-white shadow-lg transition-colors hover:bg-blue-600 md:flex"
         style={{ writingMode: 'vertical-rl' }}
       >
@@ -214,7 +212,7 @@ export default function PublicLayout({ children }) {
 
       <button
         type="button"
-        onClick={() => setEnquiryOpen(true)}
+        onClick={() => navigate('/signup')}
         className="fixed right-4 bottom-5 z-30 inline-flex h-11 items-center gap-2 rounded-full bg-blue-600 px-4 text-[13px] font-semibold text-white shadow-lg transition-colors hover:bg-blue-700 md:hidden"
       >
         <MessageSquareText className="h-4 w-4" aria-hidden="true" />
@@ -333,12 +331,6 @@ export default function PublicLayout({ children }) {
           </div>
         </div>
       </footer>
-
-      <EnquiryModal
-        isOpen={enquiryOpen}
-        onClose={() => setEnquiryOpen(false)}
-        onSubmitted={(msg) => setToastMessage(msg)}
-      />
 
       <Toast message={toastMessage} onDismiss={() => setToastMessage('')} />
     </div>
