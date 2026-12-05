@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="srvBg" x1="0" y1="0" x2="1440" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#e0e7ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d1fae5" stop-opacity="0.7"/>
+    </linearGradient>
+    <pattern id="srvLines" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#6366f1" stroke-opacity="0.1" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="srvMask" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="40%" stop-color="white" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="white" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="white" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="srvRightFade">
+      <rect width="1440" height="360" fill="url(#srvMask)"/>
+    </mask>
+  </defs>
+
+  <rect width="1440" height="360" fill="url(#srvBg)"/>
+
+  <g mask="url(#srvRightFade)" opacity="0.9">
+    <rect x="540" y="0" width="900" height="360" fill="url(#srvLines)"/>
+
+    <circle cx="1150" cy="175" r="190" fill="#a5b4fc" fill-opacity="0.25"/>
+    <circle cx="1310" cy="95" r="130" fill="#6ee7b7" fill-opacity="0.24"/>
+
+    <!-- Connecting Ecosystem Arcs -->
+    <path d="M 910 240 C 1020 240, 1020 110, 1140 110 C 1260 110, 1260 220, 1360 220" stroke="#4f46e5" stroke-opacity="0.32" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <path d="M 930 115 C 1050 115, 1080 250, 1200 250 C 1280 250, 1310 140, 1380 140" stroke="#059669" stroke-opacity="0.28" stroke-width="1.5"/>
+
+    <!-- Service 1: Home Tutoring Card -->
+    <g transform="translate(880, 74) rotate(-4)">
+      <rect width="112" height="76" rx="12" fill="#ffffff" fill-opacity="0.72" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1.3"/>
+      <path d="M28 42 L42 30 L56 42 V54 H28 Z" fill="#bfdbfe" fill-opacity="0.75" stroke="#2563eb" stroke-opacity="0.65" stroke-width="1.3" stroke-linejoin="round"/>
+      <rect x="66" y="32" width="32" height="5" rx="2.5" fill="#1e293b" fill-opacity="0.3"/>
+      <rect x="66" y="42" width="24" height="4.5" rx="2.25" fill="#64748b" fill-opacity="0.28"/>
+    </g>
+
+    <!-- Service 2: Online Classroom Screen -->
+    <g transform="translate(1045, 42) rotate(3)">
+      <rect width="136" height="86" rx="12" fill="#ffffff" fill-opacity="0.78" stroke="#6366f1" stroke-opacity="0.45" stroke-width="1.3"/>
+      <rect x="14" y="14" width="108" height="44" rx="6" fill="#e0e7ff" fill-opacity="0.7"/>
+      <polygon points="62,28 76,36 62,44" fill="#4f46e5" fill-opacity="0.55"/>
+      <rect x="14" y="66" width="68" height="5" rx="2.5" fill="#334155" fill-opacity="0.3"/>
+    </g>
+
+    <!-- Service 3: Coaching Center Columns -->
+    <g transform="translate(970, 210) rotate(-3)">
+      <rect width="124" height="82" rx="12" fill="#ffffff" fill-opacity="0.75" stroke="#0284c7" stroke-opacity="0.45" stroke-width="1.3"/>
+      <path d="M24 34 L44 22 L64 34 Z" fill="#bae6fd" fill-opacity="0.8" stroke="#0284c7" stroke-opacity="0.6" stroke-width="1.2"/>
+      <line x1="30" y1="36" x2="30" y2="54" stroke="#0284c7" stroke-opacity="0.55" stroke-width="2.2"/>
+      <line x1="44" y1="36" x2="44" y2="54" stroke="#0284c7" stroke-opacity="0.55" stroke-width="2.2"/>
+      <line x1="58" y1="36" x2="58" y2="54" stroke="#0284c7" stroke-opacity="0.55" stroke-width="2.2"/>
+      <rect x="74" y="30" width="36" height="5" rx="2.5" fill="#1e293b" fill-opacity="0.28"/>
+      <rect x="74" y="42" width="28" height="4.5" rx="2.25" fill="#64748b" fill-opacity="0.25"/>
+    </g>
+
+    <!-- Service 4: Fee Ledger & Shield Escrow -->
+    <g transform="translate(1165, 165) rotate(4)">
+      <rect width="154" height="104" rx="14" fill="#ffffff" fill-opacity="0.82" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.4"/>
+      <path d="M32 24 L46 30 V41 C46 50 32 56 32 56 C32 56 18 50 18 41 V30 Z" fill="#a7f3d0" fill-opacity="0.7" stroke="#059669" stroke-opacity="0.7" stroke-width="1.4"/>
+      <path d="M26 40 L30 44 L38 35" stroke="#047857" stroke-opacity="0.85" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="58" y="28" width="76" height="6" rx="3" fill="#0f172a" fill-opacity="0.32"/>
+      <rect x="58" y="40" width="56" height="5" rx="2.5" fill="#475569" fill-opacity="0.28"/>
+      <rect x="18" y="68" width="118" height="18" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-opacity="0.6" stroke-width="1"/>
+      <rect x="28" y="75" width="64" height="4.5" rx="2.25" fill="#059669" fill-opacity="0.45"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgWash" x1="0" y1="0" x2="1440" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#e0e7ff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#c7d2fe" stop-opacity="0.85"/>
+    </linearGradient>
+    <pattern id="softDots" x="0" y="0" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#475569" fill-opacity="0.24"/>
+    </pattern>
+    <linearGradient id="fadeMaskGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="42%" stop-color="white" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="white" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="white" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="rightFocusMask">
+      <rect width="1440" height="360" fill="url(#fadeMaskGrad)"/>
+    </mask>
+  </defs>
+
+  <rect width="1440" height="360" fill="url(#bgWash)"/>
+
+  <g mask="url(#rightFocusMask)" opacity="0.88">
+    <rect x="600" y="0" width="840" height="360" fill="url(#softDots)"/>
+
+    <!-- Richer ambient depth washes -->
+    <circle cx="1170" cy="115" r="185" fill="#93c5fd" fill-opacity="0.34"/>
+    <circle cx="1310" cy="255" r="155" fill="#a5b4fc" fill-opacity="0.34"/>
+
+    <!-- Deeper open textbook / study blueprint -->
+    <g transform="translate(995, 50) rotate(-5)">
+      <rect x="0" y="16" width="158" height="188" rx="12" fill="#f8fafc" fill-opacity="0.72" stroke="#64748b" stroke-opacity="0.48" stroke-width="1.4"/>
+      <rect x="158" y="16" width="158" height="188" rx="12" fill="#f8fafc" fill-opacity="0.72" stroke="#64748b" stroke-opacity="0.48" stroke-width="1.4"/>
+      <path d="M158 18 V202" stroke="#475569" stroke-opacity="0.45" stroke-width="1.6"/>
+
+      <rect x="24" y="44" width="94" height="7" rx="3.5" fill="#2563eb" fill-opacity="0.38"/>
+      <rect x="24" y="64" width="110" height="5" rx="2.5" fill="#475569" fill-opacity="0.32"/>
+      <rect x="24" y="78" width="90" height="5" rx="2.5" fill="#475569" fill-opacity="0.26"/>
+      <rect x="24" y="92" width="102" height="5" rx="2.5" fill="#475569" fill-opacity="0.26"/>
+      <rect x="24" y="116" width="108" height="48" rx="7" fill="#bfdbfe" fill-opacity="0.58" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1.2"/>
+
+      <circle cx="236" cy="84" r="32" fill="#c7d2fe" fill-opacity="0.6" stroke="#4f46e5" stroke-opacity="0.42" stroke-width="1.4"/>
+      <path d="M236 84 L236 52 A32 32 0 0 1 264 100 Z" fill="#4f46e5" fill-opacity="0.36"/>
+      <rect x="184" y="136" width="104" height="5" rx="2.5" fill="#475569" fill-opacity="0.32"/>
+      <rect x="184" y="150" width="84" height="5" rx="2.5" fill="#475569" fill-opacity="0.26"/>
+      <rect x="184" y="164" width="96" height="5" rx="2.5" fill="#2563eb" fill-opacity="0.32"/>
+    </g>
+
+    <!-- Darker Graduation Cap Motif -->
+    <g transform="translate(895, 194) rotate(-8)">
+      <rect width="74" height="74" rx="14" fill="#f8fafc" fill-opacity="0.72" stroke="#3b82f6" stroke-opacity="0.5" stroke-width="1.4"/>
+      <path d="M37 21 L59 31 L37 41 L15 31 Z" fill="#2563eb" fill-opacity="0.42" stroke="#1d4ed8" stroke-opacity="0.6" stroke-width="1.3"/>
+      <path d="M24 35 V46 C24 51 50 51 50 46 V35" stroke="#4338ca" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Darker Verified Profile Card Motif -->
+    <g transform="translate(1250, 34) rotate(4)">
+      <rect width="142" height="76" rx="12" fill="#f8fafc" fill-opacity="0.74" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.4"/>
+      <circle cx="28" cy="29" r="11" fill="#bfdbfe" fill-opacity="0.9"/>
+      <path d="M23 29 L26.5 32.5 L33 25.5" stroke="#1d4ed8" stroke-opacity="0.85" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="46" y="22" width="70" height="6" rx="3" fill="#1e293b" fill-opacity="0.34"/>
+      <rect x="46" y="34" width="48" height="5" rx="2.5" fill="#475569" fill-opacity="0.3"/>
+      <rect x="16" y="50" width="110" height="11" rx="5.5" fill="#dbeafe" fill-opacity="0.9"/>
+    </g>
+
+    <!-- Pen / Study Motif -->
+    <g transform="translate(1292, 222) rotate(12)">
+      <rect width="64" height="64" rx="14" fill="#f8fafc" fill-opacity="0.7" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1.4"/>
+      <path d="M22 42 L39 25 L43 29 L26 46 L20 48 Z" fill="#4f46e5" fill-opacity="0.38" stroke="#4338ca" stroke-opacity="0.65" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
