@@ -272,6 +272,7 @@ export default function PublicLayout({ children }) {
                   <li key={link.label}>
                     <Link
                       to={link.to}
+                      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                       className="text-slate-300 transition-colors hover:text-white"
                     >
                       {link.label}
