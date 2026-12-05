@@ -1,36 +1,16 @@
-# FeeFlex Frontend
+# React + Vite
 
-EdTech + FinTech web platform connecting students/parents, tutors, coaching institutes, and platform administrators.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Tech Stack
+Currently, two official plugins are available:
 
-- React.js (ES6+ JavaScript, `.jsx` / `.js`)
-- Vite
-- Tailwind CSS
-- React Router DOM
-- Lucide React
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Architecture
+## React Compiler
 
-FeeFlex follows a **Feature-Based Modular Architecture** with clear separation of concerns:
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- `src/components/`: Globally reusable UI, form, navigation, feedback, and common components.
-- `src/layouts/`: Portal and public page shell layouts (`Public`, `Auth`, `Dashboard`, `Parent`, `Tutor`, `Institute`, `Admin`).
-- `src/features/`: Domain-isolated business modules (e.g., `authentication`, `tutor-discovery`, `payments`, `installments`, `settlements`).
-- `src/pages/`: Route-level page entry folders grouped by portal (`public`, `auth`, `parent`, `tutor`, `institute`, `admin`).
-- `src/routes/`: Centralized routing configuration, guards, and router setup.
-- `src/services/`: Base API client, endpoint definitions, and domain service modules.
-- `src/hooks/`, `src/context/`, `src/constants/`, `src/utils/`, `src/helpers/`, `src/data/`, `src/config/`, `src/styles/`: Shared cross-cutting infrastructure.
+## Expanding the Oxlint configuration
 
-## Getting Started
-
-```bash
-npm install
-npm run dev
-```
-
-## Scripts
-
-- `npm run dev` — Start development server
-- `npm run build` — Build for production
-- `npm run preview` — Preview production build
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
