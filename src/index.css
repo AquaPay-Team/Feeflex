@@ -103,6 +103,20 @@
   animation: servicesBgPulse 11s ease-in-out infinite;
 }
 
+@keyframes contactBgFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8px, 6px, 0) scale(1.02);
+  }
+}
+
+.animate-contact-bg {
+  animation: contactBgFloat 12s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
