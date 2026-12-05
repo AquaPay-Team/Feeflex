@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { SERVING_AREAS } from '@/data/tutorsData';
 import EnquiryModal from '@/features/tutor-discovery/EnquiryModal';
-import AuthPreviewModal from '@/components/common/AuthPreviewModal';
 import Toast from '@/components/feedback/Toast';
 
 const NAV_ITEMS = [
@@ -51,7 +50,6 @@ export default function PublicLayout({ children }) {
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
-  const [authMode, setAuthMode] = useState(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [toastMessage, setToastMessage] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('All Locations');
@@ -340,12 +338,6 @@ export default function PublicLayout({ children }) {
         isOpen={enquiryOpen}
         onClose={() => setEnquiryOpen(false)}
         onSubmitted={(msg) => setToastMessage(msg)}
-      />
-
-      <AuthPreviewModal
-        mode={authMode}
-        onClose={() => setAuthMode(null)}
-        onSuccess={(msg) => setToastMessage(msg)}
       />
 
       <Toast message={toastMessage} onDismiss={() => setToastMessage('')} />
