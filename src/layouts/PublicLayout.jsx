@@ -24,9 +24,9 @@ const NAV_ITEMS = [
 const QUICK_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
-  { label: 'Find Tutors', to: '/tutors' },
-  { label: 'How it Works', to: '/services' },
-  { label: 'Tutor Process', to: '/services' },
+  { label: 'How It Works', to: '/how-it-works' },
+  { label: 'Why FeeFlex Education', to: '/why-feeflex' },
+  { label: 'Tutor Process', to: '/tutor-process' },
   { label: 'Contact', to: '/contact' },
 ];
 

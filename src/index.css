@@ -133,6 +133,54 @@
   animation: aboutBgGlide 13s ease-in-out infinite;
 }
 
+@keyframes howItWorksFlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-10px, 5px, 0) scale(1.02);
+    opacity: 1;
+  }
+}
+
+.animate-howitworks-bg {
+  animation: howItWorksFlow 12s ease-in-out infinite;
+}
+
+@keyframes whyBgFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(8px, -8px, 0) scale(1.025);
+    opacity: 1;
+  }
+}
+
+@keyframes processBgPulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(-8px, -5px, 0) scale(1.02);
+    opacity: 1;
+  }
+}
+
+.animate-why-bg {
+  animation: whyBgFloat 13s ease-in-out infinite;
+}
+
+.animate-process-bg {
+  animation: processBgPulse 11s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

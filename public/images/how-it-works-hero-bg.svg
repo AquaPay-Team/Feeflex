@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="hiwBg" x1="0" y1="0" x2="1440" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#eff6ff" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.78"/>
+    </linearGradient>
+    <pattern id="hiwDots" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#2563eb" fill-opacity="0.18"/>
+    </pattern>
+    <linearGradient id="hiwMaskGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="40%" stop-color="white" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="white" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="white" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="hiwRightFade">
+      <rect width="1440" height="360" fill="url(#hiwMaskGrad)"/>
+    </mask>
+  </defs>
+
+  <rect width="1440" height="360" fill="url(#hiwBg)"/>
+
+  <g mask="url(#hiwRightFade)" opacity="0.92">
+    <rect x="540" y="0" width="900" height="360" fill="url(#hiwDots)"/>
+
+    <circle cx="1165" cy="180" r="185" fill="#bfdbfe" fill-opacity="0.28"/>
+    <circle cx="1320" cy="95" r="125" fill="#99f6e4" fill-opacity="0.25"/>
+
+    <!-- Step-by-step connecting flow path -->
+    <path d="M 885 245 C 960 245, 965 115, 1050 115 C 1135 115, 1140 230, 1225 230 C 1300 230, 1305 115, 1375 115" stroke="#2563eb" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+
+    <!-- Node 01: Search / Explore -->
+    <g transform="translate(860, 198) rotate(-4)">
+      <rect width="98" height="74" rx="14" fill="#ffffff" fill-opacity="0.84" stroke="#3b82f6" stroke-opacity="0.48" stroke-width="1.4"/>
+      <circle cx="32" cy="34" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <path d="M40 42 L47 49" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+      <rect x="56" y="27" width="26" height="5" rx="2.5" fill="#0f172a" fill-opacity="0.3"/>
+      <rect x="56" y="38" width="20" height="4.5" rx="2.25" fill="#475569" fill-opacity="0.26"/>
+    </g>
+
+    <!-- Node 02: Verify Shield -->
+    <g transform="translate(1002, 68) rotate(3)">
+      <rect width="108" height="80" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#6366f1" stroke-opacity="0.48" stroke-width="1.4"/>
+      <path d="M34 22 L48 28 V38 C48 47 34 53 34 53 C34 53 20 47 20 38 V28 Z" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+      <path d="M28 38 L32 42 L40 33" stroke="#4338ca" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="58" y="30" width="34" height="6" rx="3" fill="#0f172a" fill-opacity="0.3"/>
+      <rect x="58" y="42" width="24" height="4.5" rx="2.25" fill="#475569" fill-opacity="0.26"/>
+    </g>
+
+    <!-- Node 03: Ledger Match -->
+    <g transform="translate(1168, 184) rotate(-3)">
+      <rect width="120" height="82" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#0284c7" stroke-opacity="0.48" stroke-width="1.4"/>
+      <rect x="16" y="20" width="88" height="12" rx="4" fill="#e0f2fe"/>
+      <rect x="22" y="24" width="44" height="4" rx="2" fill="#0284c7" fill-opacity="0.5"/>
+      <rect x="16" y="40" width="66" height="5" rx="2.5" fill="#334155" fill-opacity="0.28"/>
+      <rect x="16" y="52" width="48" height="5" rx="2.5" fill="#64748b" fill-opacity="0.25"/>
+      <circle cx="94" cy="54" r="10" fill="#d1fae5"/>
+      <path d="M90 54 L93 57 L99 51" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Node 04: Continuity Progress -->
+    <g transform="translate(1306, 62) rotate(5)">
+      <rect width="94" height="78" rx="14" fill="#ffffff" fill-opacity="0.84" stroke="#10b981" stroke-opacity="0.48" stroke-width="1.4"/>
+      <path d="M22 52 L38 38 L52 44 L72 24" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="72" cy="24" r="4" fill="#10b981"/>
+      <rect x="22" y="60" width="48" height="4.5" rx="2.25" fill="#475569" fill-opacity="0.26"/>
+    </g>
+  </g>
+</svg>
