@@ -5,6 +5,8 @@ import InstituteLayout from '@/layouts/InstituteLayout.jsx';
 import ParentLayout from '@/layouts/ParentLayout.jsx';
 import PublicLayout from '@/layouts/PublicLayout.jsx';
 import TutorLayout from '@/layouts/TutorLayout.jsx';
+import HomePage from '@/pages/public/Home/HomePage.jsx';
+import PrivacyPolicyPage from '@/pages/public/PrivacyPolicy/PrivacyPolicyPage.jsx';
 import ProtectedRoutes from './ProtectedRoutes.jsx';
 import PublicRoutes from './PublicRoutes.jsx';
 import { ROUTES } from './routeConfig.js';
@@ -18,7 +20,8 @@ export default function AppRoutes() {
       <Routes>
         <Route element={<PublicRoutes />}>
           <Route element={<PublicLayout />}>
-            <Route path={ROUTES.PUBLIC.HOME} element={<main>FeeFlex</main>} />
+            <Route path={ROUTES.PUBLIC.HOME} element={<HomePage />} />
+            <Route path={ROUTES.PUBLIC.PRIVACY_POLICY} element={<PrivacyPolicyPage />} />
           </Route>
           <Route element={<AuthLayout />}>
             <Route path={ROUTES.AUTH.LOGIN} element={<main>Auth</main>} />

@@ -10,6 +10,7 @@ export const ROUTES = {
     INSTITUTES: '/institutes',
     CONTACT: '/contact',
     FAQ: '/faq',
+    PRIVACY_POLICY: '/privacy-policy',
   },
   AUTH: {
     LOGIN: '/login',
