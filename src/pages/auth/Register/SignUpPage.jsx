@@ -3,7 +3,7 @@ import AuthPortalShell from '@/features/authentication/AuthPortalShell';
 import SignUpForm from '@/features/authentication/SignUpForm';
 
 /**
- * FeeFlex Education Portal Sign Up / Registration page rendered inside PublicLayout.
+ * FeeFlex Education Portal Tutor Registration (Sign Up) page rendered inside PublicLayout.
  */
 export default function SignUpPage() {
   useEffect(() => {
@@ -13,8 +13,8 @@ export default function SignUpPage() {
   return (
     <AuthPortalShell
       mode="signup"
-      heading="Create Account"
-      subheading="Join FeeFlex as a Student, Parent, Tutor, or Coaching Institute."
+      heading="Tutor Registration"
+      subheading="Create an educator profile. A temporary dashboard password will be generated systematically and emailed directly to the tutor."
     >
       <SignUpForm />
     </AuthPortalShell>
