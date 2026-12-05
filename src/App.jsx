@@ -5,6 +5,7 @@ import HomePage from '@/pages/public/Home/HomePage';
 import TutorsPage from '@/pages/public/Tutors/TutorsPage';
 import ServicesPage from '@/pages/public/Services/ServicesPage';
 import ContactPage from '@/pages/public/Contact/ContactPage';
+import AboutPage from '@/pages/public/About/AboutPage';
 import InfoPage from '@/pages/public/StaticInfo/InfoPage';
 
 function ScrollToTop() {
@@ -25,7 +26,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/tutors" element={<TutorsPage />} />
-          <Route path="/about" element={<InfoPage pageKey="about" />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<InfoPage pageKey="privacy" />} />
