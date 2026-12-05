@@ -125,6 +125,7 @@ export default function App() {
             <Route path="/signup" element={<SignUpPage />} />
             <Route path="/register" element={<SignUpPage />} />
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/signin" element={<LoginPage />} />
 
             {/* Fallback */}
             <Route
