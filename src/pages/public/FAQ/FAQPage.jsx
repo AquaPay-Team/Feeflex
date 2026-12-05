@@ -1,59 +1,10 @@
 import { useEffect, useState } from 'react';
-import {
-  ChevronDown,
-  GraduationCap,
-  HelpCircle,
-  ShieldCheck,
-  Users,
-} from 'lucide-react';
-
-const FAQ_CATEGORIES = [
-  {
-    id: 'students-parents',
-    label: 'Students & Parents',
-    heading: 'For Students & Parents',
-    icon: Users,
-    items: [
-      {
-        question: 'How does FeeFlex verify tutor backgrounds?',
-        answer:
-          'Every instructor listing undergoes strict internal administrative screening. We cross-verify government ID metrics, academic degree logs, and stated domain credentials before awarding the platforms high-visibility verification seal.',
-      },
-      {
-        question: 'Are there any hidden matchmaking platform charges?',
-        answer:
-          'No. FeeFlex prioritizes complete structural pricing transparency. Searching the regional educational index and submitting match criteria requests is completely free for parents and students.',
-      },
-      {
-        question: 'What happens if a tutor drops a batch mid-way?',
-        answer:
-          'Our secure payment ledger log acts as an escrow-like mechanism. Installment milestones clear dynamically according to verified syllabus progression. If continuity breaks, unserviced balances are held securely for reallocation or exit rules.',
-      },
-    ],
-  },
-  {
-    id: 'tutors-institutes',
-    label: 'Tutors & Institutes',
-    heading: 'For Tutors & Institutes',
-    icon: GraduationCap,
-    items: [
-      {
-        question: 'How long does the profile authorization baseline take?',
-        answer:
-          'Once you upload clear qualification credentials and structural identity sheets, our data review node processes compliance verification within 48 to 72 business hours.',
-      },
-      {
-        question: 'How are active tuition funds routed to my account?',
-        answer:
-          'When student milestone logs register as fulfilled, our automated clearing matrix executes instant ledger settlements directly to your registered bank account via safe automated clearing channels.',
-      },
-    ],
-  },
-];
+import { ChevronDown, HelpCircle, ShieldCheck } from 'lucide-react';
+import { FAQ_CATEGORIES } from '@/data/complianceData';
+import { COMPLIANCE_ICONS } from '@/features/compliance/ComplianceSections';
 
 /**
- * FeeFlex Frequently Asked Questions page with Ecosystem Filters sidebar and accordions,
- * matching the Services, Tutors, Privacy Policy, Terms of Service, and Disclaimer theme.
+ * FeeFlex Frequently Asked Questions page with Ecosystem Filters sidebar and accordions.
  */
 export default function FAQPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -74,7 +25,6 @@ export default function FAQPage() {
 
   return (
     <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-gradient-to-br from-slate-100 via-blue-50/50 to-indigo-50/60 pb-16">
-      {/* Subtle ambient mesh washes matching Services & Tutors pages */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-blue-200/35 blur-3xl"
@@ -84,7 +34,6 @@ export default function FAQPage() {
         className="pointer-events-none absolute top-40 right-0 h-[420px] w-[420px] rounded-full bg-indigo-200/30 blur-3xl"
       />
 
-      {/* Light Glass Hero Banner */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-white/75 backdrop-blur-xl">
         <img
           src="/images/tutors-hero-bg.svg"
@@ -116,7 +65,7 @@ export default function FAQPage() {
             <div className="mt-5 inline-flex flex-wrap items-center divide-y divide-slate-300/70 rounded-lg border border-slate-300/70 bg-white/45 backdrop-blur-xs sm:divide-x sm:divide-y-0">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] text-slate-700">
                 <HelpCircle className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
-                <span>3 Ecosystem Categories</span>
+                <span>{FAQ_CATEGORIES.length} Ecosystem Categories</span>
               </div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] text-slate-700">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
@@ -127,11 +76,12 @@ export default function FAQPage() {
         </div>
       </section>
 
-      {/* Main 1440px Layout with Left Ecosystem Filters Sidebar + Right Accordions */}
       <div className="relative mx-auto max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-          {/* Ecosystem Filters Sidebar */}
-          <aside aria-label="Ecosystem filters" className="w-full shrink-0 lg:sticky lg:top-24 lg:w-[290px] xl:w-[320px]">
+          <aside
+            aria-label="Ecosystem filters"
+            className="w-full shrink-0 lg:sticky lg:top-24 lg:w-[290px] xl:w-[320px]"
+          >
             <div className="rounded-2xl border border-white/90 bg-white/80 p-5 shadow-[0_8px_28px_rgb(15,23,42,0.04)] ring-1 ring-slate-900/5 backdrop-blur-xl">
               <h2 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
                 Ecosystem Filters
@@ -154,7 +104,7 @@ export default function FAQPage() {
                 </button>
 
                 {FAQ_CATEGORIES.map((category) => {
-                  const Icon = category.icon;
+                  const Icon = COMPLIANCE_ICONS[category.iconKey] || HelpCircle;
                   const active = selectedCategory === category.id;
                   return (
                     <button
@@ -181,10 +131,9 @@ export default function FAQPage() {
             </div>
           </aside>
 
-          {/* Right FAQ Sections */}
           <div className="min-w-0 flex-1 space-y-6">
             {visibleCategories.map((category) => {
-              const Icon = category.icon;
+              const Icon = COMPLIANCE_ICONS[category.iconKey] || HelpCircle;
               return (
                 <section
                   key={category.id}
