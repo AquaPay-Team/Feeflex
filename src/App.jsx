@@ -5,6 +5,8 @@ import TutorsPage from '@/pages/public/Tutors/TutorsPage';
 import ServicesPage from '@/pages/public/Services/ServicesPage';
 import InfoPage from '@/pages/public/StaticInfo/InfoPage';
 import PrivacyPolicyPage from '@/pages/public/PrivacyPolicy/PrivacyPolicyPage';
+import SignUpPage from '@/pages/auth/Register/SignUpPage';
+import LoginPage from '@/pages/auth/Login/LoginPage';
 
 export default function App() {
   return (
@@ -22,6 +24,9 @@ export default function App() {
           <Route path="/refund" element={<InfoPage pageKey="refund" />} />
           <Route path="/disclaimer" element={<InfoPage pageKey="disclaimer" />} />
           <Route path="/faqs" element={<InfoPage pageKey="faqs" />} />
+          <Route path="/signup" element={<SignUpPage />} />
+          <Route path="/register" element={<SignUpPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="*" element={<Navigate to="/tutors" replace />} />
         </Routes>
       </PublicLayout>

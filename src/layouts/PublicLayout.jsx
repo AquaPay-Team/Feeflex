@@ -58,7 +58,7 @@ export default function PublicLayout({ children }) {
 
   const layoutContextValue = {
     openEnquiryModal: () => setEnquiryOpen(true),
-    openAuthModal: (mode) => setAuthMode(mode || 'signup'),
+    openAuthModal: (mode) => navigate(mode === 'login' ? '/login' : '/signup'),
     showToast: (msg) => setToastMessage(msg),
     selectedLocation,
     setSelectedLocation,
@@ -117,20 +117,18 @@ export default function PublicLayout({ children }) {
           </nav>
 
           <div className="hidden items-center gap-2.5 lg:flex">
-            <button
-              type="button"
-              onClick={() => setAuthMode('signup')}
+            <Link
+              to="/signup"
               className="inline-flex h-10 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 px-4 text-[14px] font-medium text-blue-700 transition-colors hover:bg-blue-100"
             >
               Sign Up
-            </button>
-            <button
-              type="button"
-              onClick={() => setAuthMode('login')}
+            </Link>
+            <Link
+              to="/login"
               className="inline-flex h-10 items-center justify-center rounded-lg bg-slate-900 px-4 text-[14px] font-medium text-white transition-colors hover:bg-blue-600"
             >
               Log In
-            </button>
+            </Link>
           </div>
 
           <button
@@ -171,26 +169,20 @@ export default function PublicLayout({ children }) {
             </nav>
 
             <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setAuthMode('signup');
-                }}
+              <Link
+                to="/signup"
+                onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex h-10 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 px-4 text-[14px] font-medium text-blue-700"
               >
                 Sign Up
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setAuthMode('login');
-                }}
+              </Link>
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex h-10 items-center justify-center rounded-lg bg-slate-900 px-4 text-[14px] font-medium text-white"
               >
                 Log In
-              </button>
+              </Link>
             </div>
           </div>
         )}
