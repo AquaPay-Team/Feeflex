@@ -88,7 +88,7 @@ export default function TutorSearchSection({
         </Reveal>
 
         {/* Unified Horizontal Pill Search Bar */}
-        <Reveal variant="fade-scale" delay={90}>
+        <Reveal variant="fade-scale" delay={90} className="relative z-40">
           <form onSubmit={handleTutorSearch} className="relative z-30">
           <div className="glass-card relative z-30 rounded-2xl lg:rounded-full p-2 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-0 text-left">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 flex-1 divide-y sm:divide-y-0 lg:divide-x lg:divide-slate-200/60">
