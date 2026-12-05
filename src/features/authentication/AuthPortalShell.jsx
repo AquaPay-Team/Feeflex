@@ -1,33 +1,37 @@
-import { NavLink } from 'react-router-dom';
 import {
   BadgeCheck,
-  BookOpenCheck,
-  Building2,
+  BookOpen,
+  CheckCircle2,
   GraduationCap,
   ShieldCheck,
-  Users,
 } from 'lucide-react';
 
-const PORTAL_ROLES = [
-  {
-    icon: Users,
-    title: 'Students & Parents',
-    detail: 'Discover verified tutors, map syllabus pacing, and track monthly fee plans.',
-  },
+const PORTAL_HIGHLIGHTS = [
   {
     icon: GraduationCap,
-    title: 'Educators & Tutors',
-    detail: 'Complete credential verification and connect with regional student queries.',
+    title: '1-on-1 & Batch Mentors',
+    detail: 'CBSE, ICSE, IIT-JEE, NEET & skill coaches across 10+ cities.',
   },
   {
-    icon: Building2,
-    title: 'Coaching Institutes',
-    detail: 'Organize batch directories, faculty transparency, and clear fee ledgers.',
+    icon: BadgeCheck,
+    title: '100% Credential Verified',
+    detail: 'Every educator profile is screened before going live.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Transparent Monthly Fees',
+    detail: 'Track demo classes, schedules & fee installments effortlessly.',
   },
 ];
 
+const TRUST_METRICS = [
+  { value: '10+', label: 'Cities' },
+  { value: '98+', label: 'Verified Tutors' },
+  { value: 'Free', label: 'Demo Match' },
+];
+
 /**
- * Clean two-column glassmorphic shell for FeeFlex Login and Sign Up pages inside PublicLayout.
+ * Modern, minimal split-panel education authentication shell used by Login and Sign Up routes.
  */
 export default function AuthPortalShell({
   mode = 'login',
@@ -38,128 +42,114 @@ export default function AuthPortalShell({
   const isLogin = mode === 'login';
 
   return (
-    <main className="animate-page-enter relative min-h-[calc(100vh-72px)] overflow-x-clip bg-gradient-to-br from-slate-100 via-blue-50/50 to-indigo-50/60 py-10 sm:py-12 lg:py-16">
-      {/* Subtle ambient washes */}
+    <main className="animate-page-enter relative flex min-h-[calc(100vh-72px)] items-center overflow-x-clip bg-gradient-to-br from-slate-50 via-blue-50/45 to-indigo-50/55 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      {/* Soft ambient background accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-blue-200/35 blur-3xl"
+        className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-blue-200/35 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-40 right-0 h-[420px] w-[420px] rounded-full bg-indigo-200/30 blur-3xl"
+        className="pointer-events-none absolute right-0 -bottom-24 h-96 w-96 rounded-full bg-indigo-200/30 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Education Portal Overview */}
-          <section
-            aria-label="FeeFlex education portal overview"
-            className="order-2 rounded-2xl border border-white/90 bg-white/75 p-6 shadow-[0_8px_32px_rgb(15,23,42,0.04)] ring-1 ring-slate-900/5 backdrop-blur-xl sm:p-8 lg:order-1 lg:col-span-5"
+      <div className="relative mx-auto w-full max-w-[1080px]">
+        <div className="overflow-hidden rounded-3xl border border-white/90 bg-white/90 shadow-[0_24px_60px_-15px_rgba(1,41,84,0.14)] ring-1 ring-slate-900/5 backdrop-blur-xl lg:grid lg:grid-cols-12">
+          {/* Left Showcase Panel — Modern Deep Navy Education Visual */}
+          <aside
+            aria-label="FeeFlex education platform highlights"
+            className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#012954] via-[#0a366b] to-[#1e3a8a] p-8 text-white lg:col-span-5 lg:flex xl:p-10"
           >
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-wider text-blue-700 uppercase">
-              <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
-              <span>FeeFlex Education Portal</span>
-            </div>
-
-            <h2 className="mt-3 font-display text-[24px] leading-snug font-bold tracking-tight text-slate-900 sm:text-[28px]">
-              {isLogin
-                ? 'Welcome back to your learning & fee workspace'
-                : 'One verified account for modern Indian tuition'}
-            </h2>
-
-            <p className="mt-2.5 text-[14px] leading-relaxed text-slate-600">
-              {isLogin
-                ? 'Sign in to manage tutor matches, syllabus schedules, and transparent monthly fee records in one place.'
-                : 'Whether you are finding a trusted 1-to-1 mentor or onboarding as a verified educator, get started quickly.'}
-            </p>
-
-            <div className="mt-6 space-y-3">
-              {PORTAL_ROLES.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="flex items-start gap-3.5 rounded-xl border border-slate-200/80 bg-slate-50/80 p-4"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[14px] font-semibold text-slate-900">
-                        {item.title}
-                      </h3>
-                      <p className="mt-0.5 text-[12px] leading-relaxed text-slate-600">
-                        {item.detail}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-slate-200/70 pt-4 text-[12px] font-medium text-slate-600">
-              <span className="inline-flex items-center gap-1.5">
-                <BadgeCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                <span>Verified Profiles</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-blue-600" aria-hidden="true" />
-                <span>256-Bit Encrypted Session</span>
-              </span>
-            </div>
-          </section>
-
-          {/* Right Column: Clean Auth Form Card */}
-          <section
-            aria-label={heading}
-            className="animate-card-reveal order-1 relative overflow-hidden rounded-2xl border border-white/95 bg-white/85 p-6 shadow-[0_12px_36px_rgb(15,23,42,0.06)] ring-1 ring-slate-900/5 backdrop-blur-xl sm:p-8 lg:order-2 lg:col-span-7"
-          >
+            {/* Subtle geometric education grid & ambient glow */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"
+              className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-sky-400/20 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-indigo-400/20 blur-3xl"
             />
 
-            <div className="flex flex-col justify-between gap-4 border-b border-slate-200/70 pb-5 sm:flex-row sm:items-center">
-              <div>
-                <h1 className="font-display text-[24px] leading-tight font-bold tracking-tight text-slate-900 sm:text-[28px]">
-                  {heading}
-                </h1>
-                {subheading && (
-                  <p className="mt-1 text-[13px] text-slate-600 sm:text-[14px]">
-                    {subheading}
-                  </p>
-                )}
-              </div>
+            <div className="relative">
+              <h2 className="font-display text-[28px] leading-[1.2] font-bold tracking-tight text-white">
+                {isLogin
+                  ? 'Continue learning with verified mentors.'
+                  : 'Start your verified learning journey.'}
+              </h2>
 
-              <nav
-                aria-label="Authentication mode"
-                className="inline-flex shrink-0 self-start rounded-xl border border-slate-200/80 bg-slate-100/80 p-1 sm:self-auto"
-              >
-                <NavLink
-                  to="/login"
-                  className={({ isActive }) =>
-                    `inline-flex h-8 items-center rounded-lg px-3.5 text-[12px] font-semibold transition-all ${
-                      isActive
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`
-                  }
-                >
-                  Log In
-                </NavLink>
-                <NavLink
-                  to="/signup"
-                  className={({ isActive }) =>
-                    `inline-flex h-8 items-center rounded-lg px-3.5 text-[12px] font-semibold transition-all ${
-                      isActive
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`
-                  }
-                >
-                  Sign Up
-                </NavLink>
-              </nav>
+              <p className="mt-3 text-[14px] leading-relaxed text-slate-200/90">
+                {isLogin
+                  ? 'Access matched tutors, class schedules, and smart tuition tracking from one unified portal.'
+                  : 'Connect students, parents, verified tutors, and coaching institutes on one transparent platform.'}
+              </p>
+
+              <ul className="mt-8 space-y-4">
+                {PORTAL_HIGHLIGHTS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.title} className="flex items-start gap-3.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-sky-200">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="font-display text-[14px] font-semibold text-white">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 text-[12px] leading-relaxed text-slate-300">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* Bottom Frosted Stat Bar */}
+            <div className="relative mt-8 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+              <div className="grid grid-cols-3 divide-x divide-white/15 text-center">
+                {TRUST_METRICS.map((metric) => (
+                  <div key={metric.label} className="px-2">
+                    <p className="font-display text-[18px] font-bold text-white tabular-nums">
+                      {metric.value}
+                    </p>
+                    <p className="text-[11px] font-medium text-sky-200/90">{metric.label}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 flex items-center justify-center gap-1.5 border-t border-white/10 pt-2.5 text-[11px] font-medium text-emerald-200">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                <span>256-Bit Encrypted Education Workspace</span>
+              </div>
+            </div>
+          </aside>
+
+          {/* Right Form Panel — Clean Minimalist Workspace */}
+          <section
+            aria-label={heading}
+            className="bg-white p-6 sm:p-8 lg:col-span-7 xl:p-10"
+          >
+            {/* Mobile Compact Brand Banner */}
+            <div className="mb-5 flex items-center justify-between gap-3 rounded-xl bg-[#012954] px-4 py-3 text-white lg:hidden">
+              <div className="flex items-center gap-2 text-[12px] font-semibold">
+                <BookOpen className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                <span>FeeFlex Education Portal</span>
+              </div>
+              <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-200">
+                Verified Network
+              </span>
+            </div>
+
+            {/* Header */}
+            <div className="border-b border-slate-100 pb-5">
+              <h1 className="font-display text-[24px] leading-tight font-bold tracking-tight text-slate-900 sm:text-[28px]">
+                {heading}
+              </h1>
+              {subheading && (
+                <p className="mt-1 text-[13px] text-slate-500 sm:text-[14px]">
+                  {subheading}
+                </p>
+              )}
             </div>
 
             <div className="mt-6">{children}</div>

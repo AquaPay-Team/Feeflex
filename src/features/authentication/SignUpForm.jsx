@@ -1,7 +1,5 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { usePublicLayout } from '@/layouts/PublicLayout';
 import {
   ArrowRight,
   Building2,
@@ -15,6 +13,7 @@ import {
   User,
   Users,
 } from 'lucide-react';
+import { usePublicLayout } from '@/layouts/PublicLayout';
 
 const ROLES = [
   {
@@ -37,28 +36,29 @@ const ROLES = [
   },
 ];
 
-const CLASS_TRACKS = [
-  'Class 6–8',
-  'Class 9–10',
-  'Class 11–12',
-  'Competitive Exams',
-  'Tech & Upskilling',
+const LEARNING_TRACKS = [
+  'Class I–V Foundation',
+  'Class VI–VIII',
+  'Class IX–X (Boards)',
+  'Class XI–XII (Science / Commerce)',
+  'IIT-JEE / MED-NEET Prep',
+  'Languages & Tech Skills',
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function getPasswordStrength(pw) {
-  if (!pw) return { label: '', barClass: 'w-0 bg-slate-200' };
-  if (pw.length < 6) return { label: 'Too short', barClass: 'w-1/3 bg-rose-500' };
+  if (!pw) return { label: '', segments: 0, color: 'bg-slate-200' };
+  if (pw.length < 6) return { label: 'Weak', segments: 1, color: 'bg-rose-500' };
   const hasMix = /[A-Z]/.test(pw) && /\d/.test(pw);
   if (pw.length >= 8 && hasMix) {
-    return { label: 'Strong', barClass: 'w-full bg-emerald-500' };
+    return { label: 'Strong', segments: 3, color: 'bg-emerald-500' };
   }
-  return { label: 'Good', barClass: 'w-2/3 bg-amber-500' };
+  return { label: 'Good', segments: 2, color: 'bg-amber-500' };
 }
 
 /**
- * Clean, role-aware FeeFlex Sign Up form with password strength feedback and validation.
+ * Clean, role-aware FeeFlex Sign Up form designed for Students, Parents, Tutors, and Institutes.
  */
 export default function SignUpForm() {
   const { showToast } = usePublicLayout() || {};
@@ -66,7 +66,7 @@ export default function SignUpForm() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [mobile, setMobile] = useState('');
-  const [classTrack, setClassTrack] = useState(CLASS_TRACKS[1]);
+  const [learningTrack, setLearningTrack] = useState(LEARNING_TRACKS[2]);
   const [subjectOrCity, setSubjectOrCity] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -107,7 +107,7 @@ export default function SignUpForm() {
       role,
       fullName: fullName.trim(),
       email: email.trim(),
-      detail: role === 'Student / Parent' ? classTrack : subjectOrCity.trim(),
+      detail: role === 'Student / Parent' ? learningTrack : subjectOrCity.trim(),
     });
     setPassword('');
     showToast?.(`Account created for ${fullName.trim()} (${role}).`);
@@ -128,17 +128,17 @@ export default function SignUpForm() {
             />
             <div>
               <p className="text-[14px] font-semibold text-slate-900">
-                Account Prepared for {createdAccount.fullName}
+                Welcome to FeeFlex, {createdAccount.fullName}
               </p>
               <p className="text-[12px] text-slate-600">
-                Role: {createdAccount.role} ({createdAccount.email}) • Ready for backend onboarding.
+                {createdAccount.role} account created ({createdAccount.email}).
               </p>
             </div>
           </div>
 
           <Link
             to="/tutors"
-            className="inline-flex h-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 px-3.5 text-[12px] font-semibold text-white hover:bg-emerald-700"
+            className="inline-flex h-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-emerald-700"
           >
             Browse Tutors
           </Link>
@@ -149,7 +149,7 @@ export default function SignUpForm() {
         {/* Role Cards */}
         <div>
           <p className="mb-2 text-[13px] font-medium text-slate-700">
-            I am joining FeeFlex as
+            Select your account type
           </p>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {ROLES.map((item) => {
@@ -163,8 +163,8 @@ export default function SignUpForm() {
                   aria-pressed={isSelected}
                   className={`flex flex-col items-start rounded-xl border p-3 text-left transition-all ${
                     isSelected
-                      ? 'border-blue-600 bg-blue-50/85 ring-1 ring-blue-600/20'
-                      : 'border-slate-200/90 bg-white/90 hover:bg-white'
+                      ? 'border-blue-600 bg-blue-50/75 ring-1 ring-blue-600/20'
+                      : 'border-slate-200 bg-slate-50/50 hover:bg-white'
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -174,7 +174,7 @@ export default function SignUpForm() {
                     />
                     <span
                       className={`text-[13px] font-semibold ${
-                        isSelected ? 'text-blue-700' : 'text-slate-900'
+                        isSelected ? 'text-[#012954]' : 'text-slate-900'
                       }`}
                     >
                       {item.label}
@@ -187,7 +187,7 @@ export default function SignUpForm() {
           </div>
         </div>
 
-        {/* Name + Mobile */}
+        {/* Name & Mobile */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label
@@ -211,15 +211,18 @@ export default function SignUpForm() {
                 }}
                 placeholder={
                   role === 'Coaching Institute'
-                    ? 'e.g., Apex Learning Center'
-                    : 'e.g., Aarav Sharma'
+                    ? 'e.g. Apex Learning Center'
+                    : 'e.g. Aarav Sharma'
                 }
                 aria-invalid={Boolean(errors.fullName)}
-                className="h-11 w-full rounded-xl border border-slate-200/90 bg-white pr-3.5 pl-10 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                aria-describedby={errors.fullName ? 'signup-name-err' : undefined}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 pr-3.5 pl-10 text-[14px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
               />
             </div>
             {errors.fullName && (
-              <p className="mt-1 text-[12px] text-rose-600">{errors.fullName}</p>
+              <p id="signup-name-err" className="mt-1 text-[12px] text-rose-600">
+                {errors.fullName}
+              </p>
             )}
           </div>
 
@@ -245,18 +248,21 @@ export default function SignUpForm() {
                   setMobile(e.target.value.replace(/\D/g, ''));
                   if (errors.mobile) setErrors((p) => ({ ...p, mobile: '' }));
                 }}
-                placeholder="10-Digit Mobile"
+                placeholder="10-digit mobile"
                 aria-invalid={Boolean(errors.mobile)}
-                className="h-11 w-full rounded-xl border border-slate-200/90 bg-white pr-3.5 pl-10 text-[14px] text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                aria-describedby={errors.mobile ? 'signup-mobile-err' : undefined}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 pr-3.5 pl-10 text-[14px] text-slate-900 tabular-nums placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
               />
             </div>
             {errors.mobile && (
-              <p className="mt-1 text-[12px] text-rose-600">{errors.mobile}</p>
+              <p id="signup-mobile-err" className="mt-1 text-[12px] text-rose-600">
+                {errors.mobile}
+              </p>
             )}
           </div>
         </div>
 
-        {/* Email + Contextual Track/Subject */}
+        {/* Email & Education Track */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label
@@ -281,11 +287,14 @@ export default function SignUpForm() {
                 }}
                 placeholder="name@example.com"
                 aria-invalid={Boolean(errors.email)}
-                className="h-11 w-full rounded-xl border border-slate-200/90 bg-white pr-3.5 pl-10 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                aria-describedby={errors.email ? 'signup-email-err' : undefined}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 pr-3.5 pl-10 text-[14px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
               />
             </div>
             {errors.email && (
-              <p className="mt-1 text-[12px] text-rose-600">{errors.email}</p>
+              <p id="signup-email-err" className="mt-1 text-[12px] text-rose-600">
+                {errors.email}
+              </p>
             )}
           </div>
 
@@ -295,15 +304,15 @@ export default function SignUpForm() {
                 htmlFor="signup-track"
                 className="mb-1.5 block text-[13px] font-medium text-slate-700"
               >
-                Class / Learning Track
+                Class / Learning Goal
               </label>
               <select
                 id="signup-track"
-                value={classTrack}
-                onChange={(e) => setClassTrack(e.target.value)}
-                className="h-11 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[14px] text-slate-900 focus:border-blue-600 focus:outline-none"
+                value={learningTrack}
+                onChange={(e) => setLearningTrack(e.target.value)}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 text-[14px] text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
               >
-                {CLASS_TRACKS.map((track) => (
+                {LEARNING_TRACKS.map((track) => (
                   <option key={track} value={track}>
                     {track}
                   </option>
@@ -323,16 +332,14 @@ export default function SignUpForm() {
                 type="text"
                 value={subjectOrCity}
                 onChange={(e) => setSubjectOrCity(e.target.value)}
-                placeholder={
-                  role === 'Tutor' ? 'e.g., Mathematics, Pune' : 'e.g., South Delhi'
-                }
-                className="h-11 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+                placeholder={role === 'Tutor' ? 'e.g. Physics, Delhi' : 'e.g. Gurgaon'}
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
               />
             </div>
           )}
         </div>
 
-        {/* Password + Strength Meter */}
+        {/* Password & 3-Segment Strength Meter */}
         <div>
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <label
@@ -343,7 +350,7 @@ export default function SignUpForm() {
             </label>
             {strength.label && (
               <span className="text-[11px] font-semibold text-slate-500">
-                Strength: {strength.label}
+                Password: {strength.label}
               </span>
             )}
           </div>
@@ -364,13 +371,14 @@ export default function SignUpForm() {
               }}
               placeholder="Minimum 6 characters"
               aria-invalid={Boolean(errors.password)}
-              className="h-11 w-full rounded-xl border border-slate-200/90 bg-white pr-11 pl-10 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+              aria-describedby={errors.password ? 'signup-password-err' : undefined}
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/50 pr-11 pl-10 text-[14px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute top-1/2 right-2.5 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -381,13 +389,22 @@ export default function SignUpForm() {
           </div>
 
           {password && (
-            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-200">
-              <div className={`h-full rounded-full transition-all duration-300 ${strength.barClass}`} />
+            <div className="mt-2 grid grid-cols-3 gap-1.5" aria-hidden="true">
+              {[1, 2, 3].map((idx) => (
+                <div
+                  key={idx}
+                  className={`h-1 rounded-full transition-colors ${
+                    idx <= strength.segments ? strength.color : 'bg-slate-200'
+                  }`}
+                />
+              ))}
             </div>
           )}
 
           {errors.password && (
-            <p className="mt-1 text-[12px] text-rose-600">{errors.password}</p>
+            <p id="signup-password-err" className="mt-1 text-[12px] text-rose-600">
+              {errors.password}
+            </p>
           )}
         </div>
 
@@ -424,18 +441,18 @@ export default function SignUpForm() {
 
         <button
           type="submit"
-          className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-[14px] font-semibold text-white shadow-xs transition-all duration-200 hover:bg-blue-600"
+          className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#012954] px-5 text-[14px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-600"
         >
           <span>Create Free Account</span>
           <ArrowRight
-            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+            className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
             aria-hidden="true"
           />
         </button>
       </form>
 
-      <p className="border-t border-slate-200/70 pt-4 text-center text-[13px] text-slate-600">
-        Already registered on FeeFlex?{' '}
+      <p className="border-t border-slate-100 pt-4 text-center text-[13px] text-slate-600">
+        Already have a FeeFlex account?{' '}
         <Link to="/login" className="font-semibold text-blue-600 hover:underline">
           Log In here →
         </Link>
