@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VERCEL_ORG_ID: team_GuHEbiXfOpten4x354be2SoQ
-      VERCEL_PROJECT_ID: prj_lITm2T5WgAAQXW4eUW8crqvacLYH
+      VERCEL_PROJECT_ID: prj_LkYTKjFWviLx85Byt9LlY15msX3E
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
