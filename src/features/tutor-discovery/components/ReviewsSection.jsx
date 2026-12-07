@@ -1,33 +1,99 @@
-
+import {
+  MessageSquareQuote,
+  Quote,
+  ShieldCheck,
+  Star,
+} from 'lucide-react';
 import Reveal from '@/components/common/Reveal.jsx';
 import { REVIEWS } from '@/data/landingData.js';
 
+/**
+ * Renders full stars and an optional half star using crisp Lucide icons.
+ */
+function StarRating({ fullStars = 5, halfStar = false }) {
+  const safeFull = Math.max(0, Math.min(5, Number(fullStars) || 0));
+
+  return (
+    <div
+      className="mt-4 mb-3.5 flex items-center gap-1"
+      aria-label={`${safeFull + (halfStar ? 0.5 : 0)} out of 5 stars`}
+    >
+      {Array.from({ length: safeFull }).map((_, idx) => (
+        <Star
+          key={`full-${idx}`}
+          size={14}
+          strokeWidth={2}
+          aria-hidden="true"
+          className="fill-amber-400 text-amber-400"
+        />
+      ))}
+
+      {halfStar && safeFull < 5 && (
+        <span className="relative inline-flex h-[14px] w-[14px]" aria-hidden="true">
+          <Star size={14} strokeWidth={2} className="text-slate-200" />
+          <span className="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
+            <Star size={14} strokeWidth={2} className="fill-amber-400 text-amber-400" />
+          </span>
+        </span>
+      )}
+
+      {Array.from({
+        length: Math.max(0, 5 - safeFull - (halfStar ? 1 : 0)),
+      }).map((_, idx) => (
+        <Star
+          key={`empty-${idx}`}
+          size={14}
+          strokeWidth={2}
+          aria-hidden="true"
+          className="text-slate-200"
+        />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Modern community reviews marquee featuring 1px hairline white cards,
+ * squircle avatars, and logo-matched gradient accents.
+ */
 export default function ReviewsSection() {
   return (
     <section
       id="reviews"
-      className="py-12 px-3 sm:px-5 max-w-[1440px] mx-auto"
+      aria-labelledby="reviews-heading"
+      className="mx-auto max-w-[1440px] px-3 py-12 sm:px-5 lg:px-8"
     >
       {/* Section Heading */}
       <Reveal variant="blur-in">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#012954]">
-            Community Voices
-          </span>
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 shadow-2xs">
+            <MessageSquareQuote
+              size={13}
+              strokeWidth={2}
+              className="text-sky-600"
+              aria-hidden="true"
+            />
+            <span>Community Voices</span>
+          </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2">
-            Reviews for Parents, Students, Tutor
+          <h2
+            id="reviews-heading"
+            className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
+          >
+            Reviews from Parents, Students &amp;{' '}
+            <span className="bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#7C3AED] bg-clip-text text-transparent">
+              Tutors
+            </span>
           </h2>
 
-          <div className="animate-line-expand w-14 h-1 rounded-full bg-[#012954] mx-auto mt-3" />
+          <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-slate-500">
+            Real feedback from families, learners, and verified educators across FeeFlex.
+          </p>
         </div>
       </Reveal>
 
       {/* Reviews Marquee */}
-      <div className="
-        reviews-marquee-wrapper relative overflow-hidden py-5
-        [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]
-      ">
+      <div className="reviews-marquee-wrapper relative overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
         <div className="animate-reviews-marquee items-stretch">
           {[0, 1].map((dupIndex) => (
             <div
@@ -38,30 +104,27 @@ export default function ReviewsSection() {
               {REVIEWS.map((rev) => (
                 <article
                   key={`${dupIndex}-${rev.name}`}
-                  className="
-                    relative flex flex-col justify-between
-                    w-[280px] sm:w-[330px] lg:w-[380px]
-                    shrink-0 overflow-hidden
-                    rounded-3xl bg-white
-                    border border-slate-200
-                    p-4
-                    shadow-[0_8px_25px_rgba(15,23,42,0.05)]
-                  "
+                  className="group relative flex w-[290px] shrink-0 flex-col justify-between overflow-hidden rounded-[24px] border border-slate-200/90 bg-white p-5 shadow-[0_10px_30px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_18px_38px_-14px_rgba(15,23,42,0.12)] sm:w-[340px] lg:w-[380px]"
                 >
+                  {/* Subtle Top Gradient Accent on Hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] w-0 bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#7C3AED] transition-all duration-500 group-hover:w-full"
+                  />
 
-
-                  <div className="relative">
+                  <div>
                     {/* Profile Header */}
                     <div className="flex items-center gap-3">
-                      <div className="
-                        h-14 w-14 shrink-0 overflow-hidden
-                        rounded-full border-2 border-slate-100
-                        bg-slate-100 shadow-sm
-                      ">
+                      <div className="h-13 w-13 shrink-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 transition-transform duration-300 group-hover:scale-105">
                         <img
                           src={rev.avatar}
                           onError={(e) => {
-                            e.currentTarget.src = rev.fallbackAvatar;
+                            if (
+                              rev.fallbackAvatar &&
+                              e.currentTarget.src !== rev.fallbackAvatar
+                            ) {
+                              e.currentTarget.src = rev.fallbackAvatar;
+                            }
                           }}
                           alt={rev.name}
                           loading="lazy"
@@ -70,109 +133,53 @@ export default function ReviewsSection() {
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <h3 className="
-                          font-display font-bold text-base
-                          text-slate-900 truncate
-                        ">
+                        <h3 className="truncate font-display text-base font-bold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-[#2563EB]">
                           {rev.name}
                         </h3>
 
-                        <p className="text-xs font-medium text-slate-500 truncate mt-0.5">
+                        <p className="mt-0.5 truncate text-xs font-medium text-slate-500">
                           {rev.org}
                         </p>
                       </div>
 
                       {/* Role Badge */}
-                      <span className="
-                        px-3 py-1.5 rounded-full
-                        bg-[#012954]/[0.06]
-                        border border-[#012954]/10
-                        text-[#012954] text-[10px]
-                        font-bold shrink-0
-                      ">
+                      <span className="shrink-0 rounded-full border border-sky-200/70 bg-sky-50/80 px-3 py-1 text-[10px] font-semibold text-sky-700">
                         {rev.role}
                       </span>
                     </div>
 
                     {/* Rating */}
-                    <div className="
-                      flex items-center gap-0.5
-                      text-amber-400 text-base
-                      mt-5 mb-4
-                    ">
-                      {Array.from({ length: rev.fullStars }).map((_, idx) => (
-                        <span key={idx}>★</span>
-                      ))}
+                    <StarRating
+                      fullStars={rev.fullStars}
+                      halfStar={rev.halfStar}
+                    />
 
-                      {rev.halfStar && (
-                        <span className="relative inline-block text-slate-300">
-                          ★
-                          <span className="
-                            absolute inset-0 overflow-hidden
-                            w-1/2 text-amber-400
-                          ">
-                            ★
-                          </span>
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Review Text */}
-                    <p className="
-                      text-slate-600 text-sm
-                      leading-7
-                      relative z-10
-                    ">
+                    {/* Review Quote */}
+                    <p className="relative z-10 text-sm leading-7 text-slate-600">
                       {rev.text}
                     </p>
                   </div>
 
                   {/* Card Footer */}
-                  <div className="
-                    mt-6 pt-4
-                    border-t border-slate-100
-                    flex items-center justify-between
-                  ">
-                    <div className="flex items-center gap-2">
-                      <span className="
-                        flex items-center justify-center
-                        w-5 h-5 rounded-full
-                        bg-[#012954]/10
-                        text-[#012954]
-                      ">
-                        <svg
-                          className="w-3 h-3"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          strokeWidth="2.5"
-                          aria-hidden="true"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M5 13l4 4L19 7"
-                          />
-                        </svg>
-                      </span>
-
-                      <span className="
-                        text-[11px] font-semibold
-                        text-slate-400
-                      ">
+                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <div className="flex items-center gap-1.5">
+                      <ShieldCheck
+                        size={15}
+                        strokeWidth={2}
+                        className="text-indigo-600"
+                        aria-hidden="true"
+                      />
+                      <span className="text-[11px] font-semibold text-slate-500">
                         Verified FeeFlex Review
                       </span>
                     </div>
 
-                    {/* Quote Icon */}
-                    <svg
-                      className="w-5 h-5 text-[#012954]/20"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
+                    <Quote
+                      size={18}
+                      strokeWidth={1.8}
+                      className="text-slate-300 transition-colors duration-200 group-hover:text-sky-500/50"
                       aria-hidden="true"
-                    >
-                      <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                    </svg>
+                    />
                   </div>
                 </article>
               ))}

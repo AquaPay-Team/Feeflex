@@ -14,7 +14,7 @@ export default function RefundCancellationPage() {
   const { eyebrow, title, subtitle, tracking, rulesHeading, rules } = REFUND_CANCELLATION_DATA;
 
   return (
-    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-gradient-to-br from-slate-100 via-blue-50/50 to-indigo-50/60 pb-16">
+    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-[#F1F5F9] pb-16">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-blue-200/35 blur-3xl"

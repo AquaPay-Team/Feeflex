@@ -1,137 +1,125 @@
+import { ArrowRight, BellRing, IndianRupee, UserCheck } from 'lucide-react';
 import Reveal from '@/components/common/Reveal.jsx';
 
+const PROCESS_STEPS = [
+  {
+    step: '01',
+    title: 'Create Free Profile',
+    description:
+      'Add your contact details, city, qualifications, and credentials to highlight your profile.',
+    icon: UserCheck,
+    accentClass:
+      'border-sky-200/80 bg-sky-50/80 text-sky-600 group-hover:border-sky-300 group-hover:bg-sky-100/70',
+  },
+  {
+    step: '02',
+    title: 'Get Student Enquiries',
+    description:
+      'Verify with FeeFlex Education to receive enquiries on mobile and email, and schedule demo classes.',
+    icon: BellRing,
+    accentClass:
+      'border-indigo-200/80 bg-indigo-50/80 text-indigo-600 group-hover:border-indigo-300 group-hover:bg-indigo-100/70',
+  },
+  {
+    step: '03',
+    title: 'Earn Handsome Income',
+    description:
+      'Connect with motivated students nearby and grow a steady, reliable tutoring income.',
+    icon: IndianRupee,
+    accentClass:
+      'border-violet-200/80 bg-violet-50/80 text-violet-600 group-hover:border-violet-300 group-hover:bg-violet-100/70',
+  },
+];
+
 /**
- * Minimalistic 3-step Tutor Process section with hairline dividers and subtle hover focus.
+ * Minimalistic 3-step Tutor Process section with 1px hairline borders,
+ * subtle hover elevation, and logo-matched accents.
  *
  * @param {object} props
  * @param {(mode: 'tutor') => void} props.onOpenAuthModal
  */
 export default function TutorProcessSection({ onOpenAuthModal }) {
   return (
-    <section id="tutor-process" className="py-12 px-3 sm:px-5 max-w-[1440px] mx-auto">
+    <section
+      id="tutor-process"
+      className="mx-auto max-w-[1440px] px-3 py-12 sm:px-5 lg:px-8"
+    >
       <Reveal variant="fade-up">
-        <div className="text-center max-w-xl mx-auto mb-10">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#012954]/80">
+        <div className="mx-auto mb-10 max-w-xl text-center">
+          <span className="inline-flex items-center rounded-full border border-slate-200/80 bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 shadow-2xs">
             For Educators
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mt-2">
-            Tutor Process
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Tutor{' '}
+            <span className="bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#7C3AED] bg-clip-text text-transparent">
+              Process
+            </span>
           </h2>
-          <p className="text-sm text-slate-500 mt-2">
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-500 sm:text-base">
             Start receiving verified student enquiries in three simple steps.
           </p>
         </div>
       </Reveal>
 
       <Reveal variant="fade-scale" delay={80}>
-        <div className="glass-card rounded-3xl p-2 sm:p-3">
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200/70">
-            {/* Step 01 */}
-            <div className="group px-6 py-7 sm:px-8 sm:py-8 rounded-2xl transition-colors duration-200 hover:bg-white/60 text-center flex flex-col items-center">
-              <span className="text-[11px] font-semibold tracking-[0.16em] text-slate-400 mb-3">
-                STEP 01
-              </span>
-              <div className="text-[#012954] transition-transform duration-200 group-hover:scale-105">
-                <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path
-                    d="M24 8c-3.9 0-6.8 2.9-6.8 7.2 0 4.2 3 7.6 6.8 7.6s6.8-3.4 6.8-7.6C30.8 10.9 27.9 8 24 8Z"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                  />
-                  <path
-                    d="M17.3 13.8c1.6-3.8 5.2-5.6 8.8-5.3 2.9.2 4.6 2 4.8 4.4-2.8-1-5.8-.5-8.5.7-1.6.7-3.4.9-5.1.2Z"
-                    fill="currentColor"
-                  />
-                  <path
-                    d="M11.5 39c.6-6.2 4.9-10.2 10.2-11.2L24 33l2.3-5.2c5.3 1 9.6 5 10.2 11.2H11.5Z"
-                    fill="currentColor"
-                  />
-                  <path d="M24 27.5 22.3 33 24 37l1.7-4-1.7-5.5Z" fill="#FFFFFF" />
-                </svg>
-              </div>
-              <h3 className="font-display text-lg font-semibold text-slate-900 mt-4 mb-2">
-                Create Free Profile
-              </h3>
-              <p className="text-sm text-slate-500 leading-relaxed max-w-[280px]">
-                Add your contact details, city, qualifications, and credentials to highlight your profile.
-              </p>
-            </div>
+        <div className="relative overflow-hidden rounded-[28px] border border-slate-200/90 bg-white p-2 shadow-[0_14px_40px_-16px_rgba(15,23,42,0.08)] sm:p-3">
+          {/* Subtle Top Hairline Accent */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-12 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent"
+          />
 
-            {/* Step 02 */}
-            <div className="group px-6 py-7 sm:px-8 sm:py-8 rounded-2xl transition-colors duration-200 hover:bg-white/60 text-center flex flex-col items-center">
-              <span className="text-[11px] font-semibold tracking-[0.16em] text-slate-400 mb-3">
-                STEP 02
-              </span>
-              <div className="text-[#012954] transition-transform duration-200 group-hover:scale-105">
-                <svg className="w-10 h-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path
-                    d="M11 10h20v24l-5 4H11V10Z"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                  />
-                  <path d="M26 38v-4h5" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-                  <path
-                    d="M15.5 16h11M15.5 21h11M15.5 26h7"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="17.5" cy="31.5" r="3" stroke="currentColor" strokeWidth="1.8" />
-                  <path
-                    d="M27 29.5 36.5 16l2.5 1.8L29.5 31.3 25.8 33l1.2-3.5Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </div>
-              <h3 className="font-display text-lg font-semibold text-slate-900 mt-4 mb-2">
-                Get Student Enquiries
-              </h3>
-              <p className="text-sm text-slate-500 leading-relaxed max-w-[280px]">
-                Verify with FeeFlex Education to receive enquiries on mobile and email, and schedule demo classes.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 divide-y divide-slate-200/75 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {PROCESS_STEPS.map((item) => {
+              const IconComponent = item.icon;
 
-            {/* Step 03 */}
-            <div className="group px-6 py-7 sm:px-8 sm:py-8 rounded-2xl transition-colors duration-200 hover:bg-white/60 text-center flex flex-col items-center">
-              <span className="text-[11px] font-semibold tracking-[0.16em] text-slate-400 mb-3">
-                STEP 03
-              </span>
-              <div className="text-[#012954] transition-transform duration-200 group-hover:scale-105">
-                <svg className="w-10 h-10" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
-                  <path d="M15 11h18v3.6H26.4c1.3 1.2 2.2 2.8 2.5 4.6H33v3.6h-4.1c-.6 4.4-4 7.5-8.9 7.8l9.2 8.4h-5.3l-9.9-9.1v-2.9h4.6c3.2 0 5.5-1.6 6.1-4.2H15v-3.6h9.5c-.6-2.5-2.7-4.6-6.2-4.6H15V11Z" />
-                </svg>
-              </div>
-              <h3 className="font-display text-lg font-semibold text-slate-900 mt-4 mb-2">
-                Earn Handsome Income
-              </h3>
-              <p className="text-sm text-slate-500 leading-relaxed max-w-[280px]">
-                Connect with motivated students nearby and grow a steady, reliable tutoring income.
-              </p>
-            </div>
+              return (
+                <div
+                  key={item.step}
+                  className="group flex flex-col items-center rounded-2xl px-6 py-8 text-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50/80 sm:px-8 sm:py-10"
+                >
+                  <span className="mb-4 inline-flex items-center rounded-full border border-slate-200/80 bg-slate-50 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-slate-500 transition-colors group-hover:border-slate-300 group-hover:bg-white group-hover:text-slate-800">
+                    STEP {item.step}
+                  </span>
+
+                  <div
+                    className={`flex h-13 w-13 items-center justify-center rounded-2xl border transition-all duration-200 group-hover:scale-105 ${item.accentClass}`}
+                  >
+                    <IconComponent size={22} strokeWidth={2} aria-hidden="true" />
+                  </div>
+
+                  <h3 className="mt-5 mb-2 font-display text-lg font-semibold text-slate-900">
+                    {item.title}
+                  </h3>
+
+                  <p className="max-w-[280px] text-sm leading-relaxed text-slate-500">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </Reveal>
 
       {/* Minimal Bottom CTA */}
       <Reveal variant="fade-up" delay={140}>
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 text-center">
-          <span className="text-sm text-slate-500">Reach out to more students</span>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-4">
+          <span className="text-sm text-slate-500">
+            Reach out to more students
+          </span>
           <button
             type="button"
             onClick={() => onOpenAuthModal('tutor')}
-            className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#012954] hover:bg-[#023870] text-white font-medium text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+            className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#7C3AED] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-6px_rgba(124,58,237,0.45)] active:scale-[0.98]"
           >
             <span>Create your profile now</span>
-            <svg
-              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+            <ArrowRight
+              size={15}
+              strokeWidth={2.2}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
               aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
+            />
           </button>
         </div>
       </Reveal>

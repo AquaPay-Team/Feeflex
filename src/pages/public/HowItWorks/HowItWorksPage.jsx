@@ -15,7 +15,7 @@ import HowItWorksInteractiveGuide from '@/features/how-it-works/HowItWorksIntera
  */
 export default function HowItWorksPage() {
   return (
-    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-gradient-to-br from-slate-100 via-blue-50/45 to-teal-50/40 pb-16">
+    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-[#F1F5F9] pb-16">
       {/* Subtle ambient washes */}
       <div
         aria-hidden="true"

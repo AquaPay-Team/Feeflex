@@ -1,126 +1,197 @@
 import { useState } from 'react';
 import {
-  ArrowUpRight,
   Award,
   BookOpen,
   Check,
   CheckCircle2,
-  ChevronRight,
+  ChevronDown,
   Languages,
+  Plus,
+  X,
 } from 'lucide-react';
 import Reveal from '@/components/common/Reveal.jsx';
 import { SUBJECT_CATEGORIES } from '@/data/landingData.js';
 
-const CATEGORY_ICONS = {
-  'home-tuition': BookOpen,
-  language: Languages,
-  'test-prep': Award,
+const CATEGORY_META = {
+  'home-tuition': {
+    icon: BookOpen,
+    iconClass: 'text-sky-600',
+    tint: 'from-sky-950/55',
+    chipHover: 'hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800',
+    dot: 'bg-sky-500',
+  },
+  language: {
+    icon: Languages,
+    iconClass: 'text-indigo-600',
+    tint: 'from-indigo-950/55',
+    chipHover: 'hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-800',
+    dot: 'bg-indigo-500',
+  },
+  'test-prep': {
+    icon: Award,
+    iconClass: 'text-violet-600',
+    tint: 'from-violet-950/55',
+    chipHover: 'hover:border-violet-300 hover:bg-violet-50 hover:text-violet-800',
+    dot: 'bg-violet-500',
+  },
 };
 
 /**
- * Clean inset-media card with structured 2-column interactive subject items.
+ * Fallback descriptions, used only when a category has no `description`
+ * in landingData. Edit freely, or move into the data file.
+ */
+const CATEGORY_COPY = {
+  'home-tuition':
+    'One-to-one lessons for school subjects, matched to your grade and syllabus.',
+  language:
+    'Build speaking, reading and writing confidence with a mentor, at your pace.',
+  'test-prep':
+    'Structured practice and feedback for entrance and competitive exams.',
+};
+
+/** Number of subject chips shown before "Show all". */
+const COLLAPSED_COUNT = 6;
+
+/**
+ * Swap to the fallback image once. The dataset flag prevents an endless
+ * error loop if the fallback itself fails to load.
+ *
+ * @param {import('react').SyntheticEvent<HTMLImageElement>} event
+ * @param {string | undefined} fallbackImg
+ */
+function handleImageError(event, fallbackImg) {
+  const img = event.currentTarget;
+  if (!fallbackImg || img.dataset.fallbackApplied === 'true') return;
+  img.dataset.fallbackApplied = 'true';
+  img.src = fallbackImg;
+}
+
+/**
+ * Subject category card: inset image carrying the category identity
+ * (icon, title, badge), followed by wrapping subject chips.
+ *
+ * @param {object} props
+ * @param {object} props.category
+ * @param {string | null} props.selectedSubject
+ * @param {(value: string) => void} props.onSelectSubject
  */
 function SubjectCard({ category, selectedSubject, onSelectSubject }) {
-  const Icon = CATEGORY_ICONS[category.id] || BookOpen;
+  const meta = CATEGORY_META[category.id] || CATEGORY_META['home-tuition'];
+  const Icon = meta.icon;
+  const subjectCount = category.subjects.length;
+  const description = category.description || CATEGORY_COPY[category.id];
+  const [expanded, setExpanded] = useState(false);
+  const canCollapse = subjectCount > COLLAPSED_COUNT;
+
+  // A selected subject always stays visible, even when the list is collapsed.
+  const visibleSubjects =
+    expanded || !canCollapse
+      ? category.subjects
+      : category.subjects.filter((item, index) => {
+          const value = typeof item === 'string' ? item : item.value;
+          return index < COLLAPSED_COUNT || value === selectedSubject;
+        });
 
   return (
-    <article className="group h-full rounded-2xl bg-white/75 backdrop-blur-xl border border-slate-200/85 p-5 flex flex-col justify-between shadow-[0_8px_24px_-12px_rgba(15,23,42,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:bg-white hover:border-[#012954]/20 hover:shadow-[0_18px_40px_-14px_rgba(1,41,84,0.12)]">
-      <div>
-        {/* Clean Card Header */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-9 h-9 rounded-xl bg-[#012954]/[0.07] text-[#012954] flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:bg-[#012954] group-hover:text-white">
-              <Icon size={17} strokeWidth={1.9} aria-hidden="true" />
-            </span>
-            <h3 className="font-display text-lg font-bold text-slate-900 tracking-tight truncate">
-              {category.title}
-            </h3>
-          </div>
-          <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium shrink-0">
-            {category.badge}
+    <article className="group flex h-full w-full flex-col rounded-[22px] bg-white p-2.5 ring-1 ring-slate-200 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(37,99,235,0.3)] motion-reduce:transition-none">
+      {/* Inset media with identity overlaid */}
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
+        <img
+          src={category.img}
+          onError={(e) => handleImageError(e, category.fallbackImg)}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-gradient-to-t ${meta.tint} via-transparent to-transparent`}
+        />
+
+        <span className="absolute left-3 top-3 flex size-10 items-center justify-center rounded-xl bg-white/90 shadow-sm backdrop-blur-md">
+          <Icon size={18} strokeWidth={2} className={meta.iconClass} aria-hidden="true" />
+        </span>
+
+        <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur-md">
+          {category.badge}
+        </span>
+      </div>
+
+      {/* Body */}
+      <div className="flex flex-1 flex-col px-3 pb-2.5 pt-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="font-display text-xl font-bold tracking-tight text-slate-900">
+            {category.title}
+          </h3>
+          <span className="shrink-0 text-xs font-medium text-slate-400">
+            {subjectCount} {subjectCount === 1 ? 'subject' : 'subjects'}
           </span>
         </div>
 
-        {/* Unobstructed Inset Image Frame */}
-        <div className="mt-4 h-44 rounded-xl overflow-hidden border border-slate-200/70 bg-slate-100">
-          <img
-            src={category.img}
-            onError={(e) => {
-              if (category.fallbackImg) {
-                e.currentTarget.src = category.fallbackImg;
-              }
-            }}
-            alt={category.title}
-            className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-          />
-        </div>
+        {description && (
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{description}</p>
+        )}
 
-        {/* Structured 2-Column Subject Grid */}
-        <div className="mt-5 grid grid-cols-2 gap-2">
-          {category.subjects.map((item) => {
+        <p className="mt-4 text-xs font-medium text-slate-400">
+          Choose a subject to find a mentor
+        </p>
+
+        {/* Subject chips */}
+        <ul className="mt-2 flex flex-wrap content-start gap-2">
+          {visibleSubjects.map((item) => {
             const label = typeof item === 'string' ? item : item.label;
             const value = typeof item === 'string' ? item : item.value;
             const isSelected = selectedSubject === value;
-            const isWide = label.length > 15;
 
             return (
-              <button
-                key={label}
-                type="button"
-                onClick={() => onSelectSubject(value)}
-                className={`group/item flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs font-medium border transition-all duration-150 active:scale-[0.98] cursor-pointer ${
-                  isWide ? 'col-span-2' : ''
-                } ${
-                  isSelected
-                    ? 'bg-[#012954] text-white border-[#012954] shadow-xs'
-                    : 'bg-slate-50/70 hover:bg-[#012954]/[0.06] text-slate-700 hover:text-[#012954] border-slate-200/70 hover:border-[#012954]/25'
-                }`}
-              >
-                <span className="flex items-center gap-2 min-w-0">
-                  <span
-                    aria-hidden="true"
-                    className={`w-1.5 h-1.5 rounded-full shrink-0 transition-transform duration-150 ${
-                      isSelected
-                        ? 'bg-white scale-110'
-                        : 'bg-[#012954]/30 group-hover/item:bg-[#012954] group-hover/item:scale-125'
-                    }`}
-                  />
-                  <span className="truncate">{label}</span>
-                </span>
-                {isSelected ? (
-                  <Check size={13} strokeWidth={2.2} className="shrink-0 text-white" aria-hidden="true" />
-                ) : (
-                  <ChevronRight
-                    size={13}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                    className="shrink-0 text-[#012954] opacity-0 -translate-x-1 transition-all duration-150 group-hover/item:opacity-100 group-hover/item:translate-x-0"
-                  />
-                )}
-              </button>
+              <li key={label}>
+                <button
+                  type="button"
+                  onClick={() => onSelectSubject(value)}
+                  aria-pressed={isSelected}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border py-1.5 pl-3 pr-2.5 text-[13px] font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none ${
+                    isSelected
+                      ? 'border-transparent bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#7C3AED] text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.5)]'
+                      : `border-slate-200 bg-white text-slate-700 ${meta.chipHover}`
+                  }`}
+                >
+                  <span>{label}</span>
+                  {isSelected ? (
+                    <Check size={13} strokeWidth={2.6} aria-hidden="true" />
+                  ) : (
+                    <Plus size={13} strokeWidth={2.2} className="text-slate-400" aria-hidden="true" />
+                  )}
+                </button>
+              </li>
             );
           })}
-        </div>
-      </div>
+        </ul>
 
-      {/* Minimal Footer Hint */}
-      <div className="mt-5 pt-3.5 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-medium text-slate-400">
-        <span>Click any subject to book</span>
-        <span className="inline-flex items-center gap-0.5 text-[#012954] font-semibold">
-          Explore
-          <ArrowUpRight
-            size={13}
-            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          />
-        </span>
+        {canCollapse && (
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            className="mt-4 inline-flex w-fit cursor-pointer items-center gap-1 rounded-md text-xs font-semibold text-slate-600 outline-none transition-colors hover:text-[#2563EB] focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+          >
+            {expanded ? 'Show fewer' : `Show all ${subjectCount}`}
+            <ChevronDown
+              size={14}
+              strokeWidth={2.2}
+              aria-hidden="true"
+              className={`transition-transform duration-200 motion-reduce:transition-none ${
+                expanded ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+        )}
       </div>
     </article>
   );
 }
 
 /**
- * Tutoring Subject section with clean minimalistic inset-media cards and structured subject rows.
+ * Tutoring subjects section.
  *
  * @param {object} props
  * @param {(subjectName: string) => void} [props.onSelectSubject]
@@ -136,69 +207,74 @@ export default function SubjectsSection({ onSelectSubject }) {
     }
   };
 
+  const categories = [homeTuition, language, testPrep];
+
   return (
-    <section id="subjects" className="relative py-12 px-3 sm:px-5 max-w-[1440px] mx-auto">
-      {/* Section Header */}
+    <section
+      id="subjects"
+      aria-labelledby="subjects-heading"
+      className="relative mx-auto max-w-[1440px] px-3 py-12 sm:px-5 lg:px-8"
+    >
       <Reveal variant="fade-up">
-        <div className="text-center max-w-xl mx-auto mb-10">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#012954]/80">
-            Comprehensive Curriculum
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mt-2">
-            Tutoring Subject
+        <div className="mx-auto mb-11 max-w-xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 shadow-2xs">
+            <BookOpen size={13} strokeWidth={2} className="text-sky-600" aria-hidden="true" />
+            <span>Comprehensive Curriculum</span>
+          </div>
+
+          <h2
+            id="subjects-heading"
+            className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
+          >
+            Tutoring{' '}
+            <span className="bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#7C3AED] bg-clip-text text-transparent">
+              Subjects
+            </span>
           </h2>
-          <p className="text-sm text-slate-500 mt-2">
+
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-500 sm:text-base">
             Pick a subject or exam track to connect with a verified mentor.
           </p>
         </div>
       </Reveal>
 
-      {/* Clean 3-Card Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Reveal variant="fade-up" delay={0}>
-          <SubjectCard
-            category={homeTuition}
-            selectedSubject={activeSubject}
-            onSelectSubject={handleSelect}
-          />
-        </Reveal>
-
-        <Reveal variant="fade-up" delay={90}>
-          <SubjectCard
-            category={language}
-            selectedSubject={activeSubject}
-            onSelectSubject={handleSelect}
-          />
-        </Reveal>
-
-        <Reveal variant="fade-up" delay={180}>
-          <SubjectCard
-            category={testPrep}
-            selectedSubject={activeSubject}
-            onSelectSubject={handleSelect}
-          />
-        </Reveal>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {categories.map((category, index) => (
+          <Reveal
+            key={category.id}
+            variant="fade-up"
+            delay={index * 90}
+            className="flex w-full"
+          >
+            <SubjectCard
+              category={category}
+              selectedSubject={activeSubject}
+              onSelectSubject={handleSelect}
+            />
+          </Reveal>
+        ))}
       </div>
 
-      {/* Interactive Selection Feedback Pill */}
-      {activeSubject && (
-        <div className="mt-7 flex justify-center animate-fadeIn">
-          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm text-xs sm:text-sm text-slate-700">
-            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" aria-hidden="true" />
+      {/* Active selection */}
+      <div aria-live="polite" className="mt-8 flex min-h-[44px] justify-center">
+        {activeSubject && (
+          <div className="animate-fadeIn inline-flex items-center gap-2.5 rounded-full bg-white py-2 pl-4 pr-2 text-xs text-slate-700 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.15)] ring-1 ring-slate-200 sm:text-sm">
+            <CheckCircle2 size={16} className="shrink-0 text-emerald-600" aria-hidden="true" />
             <span>
-              Selected Subject:{' '}
-              <strong className="text-[#012954] font-semibold">{activeSubject}</strong>
+              Selected subject:{' '}
+              <strong className="font-semibold text-slate-900">{activeSubject}</strong>
             </span>
             <button
               type="button"
               onClick={() => setActiveSubject(null)}
-              className="ml-2 text-xs font-medium text-slate-400 hover:text-slate-700 cursor-pointer"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-slate-500 outline-none transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:ring-2 focus-visible:ring-[#2563EB]"
             >
-              Clear
+              <X size={13} aria-hidden="true" />
+              <span>Clear</span>
             </button>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </section>
   );
 }
