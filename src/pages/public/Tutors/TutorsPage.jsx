@@ -136,7 +136,7 @@ export default function TutorsPage() {
   ].filter(Boolean);
 
   return (
-    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-gradient-to-br from-slate-100 via-blue-50/50 to-indigo-50/60 pb-16">
+    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-[#F1F5F9] pb-16">
       {/* Subtle soft ambient mesh washes for authentic frosted-glass depth */}
       <div
         aria-hidden="true"

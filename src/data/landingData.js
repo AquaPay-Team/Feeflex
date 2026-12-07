@@ -3,6 +3,9 @@ import heroSlide2 from '@/assets/images/hero-slide-2.jpg';
 import heroSlide3 from '@/assets/images/hero-slide-3.jpg';
 import heroSlide4 from '@/assets/images/hero-slide-4.jpg';
 import heroSlide5 from '@/assets/images/hero-slide-5.jpg';
+import tuitionZone1 from '@/assets/images/Tution_zone_1.png';
+import tuitionZone2 from '@/assets/images/Tution_zone_2.png';
+import tuitionZone3 from '@/assets/images/Tution_zone_3.png';
 
 export const NAV_LINKS = [
   { label: 'Home', href: '#home', active: true },
@@ -92,18 +95,53 @@ export const SAMPLE_TUTORS = [
 ];
 
 export const RECENT_TUTORS = [
-  { name: 'Deepika', shortSubject: 'Maths & Science', modalSubject: 'Mathematics & Science • Class VI-X', city: 'Delhi', stars: 4 },
-  { name: 'Raja Kumar', shortSubject: 'Physics • JEE', modalSubject: 'Physics & IIT-JEE Foundation', city: 'Patna', stars: 5 },
-  { name: 'Ayush Pathak', shortSubject: 'Accounts & Econ', modalSubject: 'Commerce & Accounts • Class XI-XII', city: 'Noida', stars: 3 },
-  { name: 'Samiksha', shortSubject: 'English & French', modalSubject: 'English & French Language', city: 'Gurgaon', stars: 4 },
-  { name: 'RAJAT MISHRA', shortSubject: 'Chemistry • NEET', modalSubject: 'Chemistry & MED-NEET Mentor', city: 'Chandigarh', stars: 5 },
+  {
+    name: 'Deepika',
+    shortSubject: 'Maths & Science',
+    modalSubject: 'Mathematics & Science • Class VI-X',
+    city: 'Delhi',
+    stars: 4,
+    img: '/divya-lakshmi-1789377638-448.jpg',
+  },
+  {
+    name: 'Raja Kumar',
+    shortSubject: 'Physics • JEE',
+    modalSubject: 'Physics & IIT-JEE Foundation',
+    city: 'Patna',
+    stars: 5,
+    img: '/rohit-garg-1789377629-776.jpg',
+  },
+  {
+    name: 'Ayush Pathak',
+    shortSubject: 'Accounts & Econ',
+    modalSubject: 'Commerce & Accounts • Class XI-XII',
+    city: 'Noida',
+    stars: 3,
+    img: '/ayush-1789377633-217.jpg',
+  },
+  {
+    name: 'Samiksha',
+    shortSubject: 'English & French',
+    modalSubject: 'English & French Language',
+    city: 'Gurgaon',
+    stars: 4,
+    img: '/richa-reddy-1789377634-324.jpg',
+  },
+  {
+    name: 'RAJAT MISHRA',
+    shortSubject: 'Chemistry • NEET',
+    modalSubject: 'Chemistry & MED-NEET Mentor',
+    city: 'Chandigarh',
+    stars: 5,
+    img: '/amit-jain-1789377633-353.jpg',
+  },
   {
     name: 'T.KIRAN',
     shortSubject: 'Computer Science',
     modalSubject: 'Computer Science & Informatics Practices',
     city: 'Jaipur',
     stars: 4,
-    photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
+    img: '/bhanu-venkata-sai-kiran-kota-1789377638-768.jpg',
   },
 ];
 
@@ -182,8 +220,8 @@ export const ARTICLES = [
     cardExcerpt: 'Students need to score well in their exams and upgrade their execution. We at FeeFlex Education,...',
     modalTitle: 'Success : Student should follow these mantras for top exam results',
     body: 'Students need to score well in their exams and upgrade their execution. We at FeeFlex Education believe consistency, active recall, and structured mock test analysis are the true pillars of academic excellence. Breaking down vast syllabi into weekly milestones with a dedicated mentor ensures zero last-minute panic and higher retention.',
-    img: 'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=800&q=80',
-    fallbackImg: 'https://placehold.co/800x450/1E293B/FBBF24?text=SUCCESS+MANTRA',
+    img: tuitionZone1,
+    fallbackImg: tuitionZone1,
   },
   {
     date: '29th May, 2023',
@@ -191,8 +229,8 @@ export const ARTICLES = [
     cardExcerpt: 'Soft skills in every practical sense imply the ways you act in the master world. Your coordinated effort with ...',
     modalTitle: 'Soft Skills - Necessity to Beat the Competition',
     body: 'Soft skills in every practical sense imply the ways you act in the modern world. Your coordinated effort with peers, articulate communication, emotional intelligence, and presentation confidence set you apart far beyond textbook grades. Our language and personality mentors integrate real-world communication drills into every session.',
-    img: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
-    fallbackImg: 'https://placehold.co/800x450/0F766E/FDE047?text=SOFT+SKILLS',
+    img: tuitionZone2,
+    fallbackImg: tuitionZone2,
   },
   {
     date: '23rd January, 2019',
@@ -200,8 +238,8 @@ export const ARTICLES = [
     cardExcerpt: 'Preparation between the exams might feel very hectic right! But there is nothing to worry about if you have...',
     modalTitle: 'PREPARATORY LEAVES : how to make the best use of it!',
     body: 'Preparation between the exams might feel very hectic right! But there is nothing to worry about if you have a clear revision timetable. Prioritize high-weightage chapters first, solve previous 5-year board module papers under timed conditions, and keep short summary flashcards handy for the final morning review.',
-    img: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80',
-    fallbackImg: 'https://placehold.co/800x450/92400E/FEF3C7?text=PREPARATORY+LEAVES',
+    img: tuitionZone3,
+    fallbackImg: tuitionZone3,
   },
 ];
 

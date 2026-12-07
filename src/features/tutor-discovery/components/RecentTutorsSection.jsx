@@ -1,12 +1,24 @@
-
-import { MapPin } from 'lucide-react';
+import { ArrowUpRight, MapPin, Star, UserCheck } from 'lucide-react';
 import Reveal from '@/components/common/Reveal.jsx';
 import { RECENT_TUTORS } from '@/data/landingData.js';
 
-const DEFAULT_TUTOR_IMAGE = '/images/tutor-placeholder.webp';
+function getInitials(name = '') {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('');
+}
 
+/**
+ * Static 6-column vertical grid of recently joined educators with 1px hairline
+ * cards, squircle avatars, and logo-matched gradient accents.
+ *
+ * @param {object} props
+ * @param {(subjectLabel: string) => void} props.onOpenEnquiryModal
+ */
 export default function RecentTutorsSection({ onOpenEnquiryModal }) {
-
   const openEnquiry = (tutor) => {
     onOpenEnquiryModal(
       `${tutor.modalSubject} (${tutor.name} - ${tutor.city})`
@@ -16,161 +28,143 @@ export default function RecentTutorsSection({ onOpenEnquiryModal }) {
   return (
     <section
       id="recent-tutors"
-      className="relative mx-auto max-w-[1440px] overflow-hidden bg-slate-50 px-4 py-14 sm:px-6 lg:py-16"
+      aria-labelledby="recent-tutors-heading"
+      className="relative mx-auto max-w-[1440px] px-3 py-12 sm:px-5 lg:px-8"
     >
-      {/* Background Decoration */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 h-64 w-64 rounded-full bg-sky-100/50 blur-3xl"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 h-64 w-64 rounded-full bg-blue-100/40 blur-3xl"
-      />
-
-      {/* Section Heading */}
+      {/* Section Header */}
       <Reveal variant="blur-in">
-        <div className="relative mb-12 text-center">
+        <div className="mx-auto mb-11 max-w-xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 shadow-2xs">
+            <UserCheck
+              size={13}
+              strokeWidth={2}
+              className="text-sky-600"
+              aria-hidden="true"
+            />
+            <span>Verified Educators</span>
+          </div>
 
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#012954]">
-            Verified Educators
-          </span>
-
-          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Recently Joined Tutors
+          <h2
+            id="recent-tutors-heading"
+            className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
+          >
+            Recently Joined{' '}
+            <span className="bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#7C3AED] bg-clip-text text-transparent">
+              Tutors
+            </span>
           </h2>
 
-          <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-[#012954]" />
-
-          <p className="mx-auto mt-4 max-w-xl text-sm text-slate-500 sm:text-base">
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-500 sm:text-base">
             Meet our new and talented tutors ready to help you learn and grow.
           </p>
-
         </div>
       </Reveal>
 
-      {/* Static Tutor Grid */}
-      <div className="relative grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {/* Static Vertical Grid */}
+      <div className="grid grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        {RECENT_TUTORS.map((tutor, idx) => {
+          const ratingCount = Number(tutor.stars) || 0;
 
-        {RECENT_TUTORS.map((tutor, idx) => (
-          <Reveal
-            key={`${tutor.name}-${idx}`}
-            variant="blur-in"
-          >
-            <article
-              onClick={() => openEnquiry(tutor)}
-              role="button"
-              tabIndex={0}
-              aria-label={`Book a demo with ${tutor.name}`}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  openEnquiry(tutor);
-                }
-              }}
-              className="
-                group flex w-full max-w-[260px] cursor-pointer
-                flex-col items-center rounded-3xl
-                border border-slate-200 bg-white
-                px-10 py-7 text-center
-                shadow-[0_8px_25px_rgba(15,23,42,0.05)]
-                transition-all duration-300
-                hover:-translate-y-1
-                hover:border-[#012954]/30
-                hover:shadow-[0_16px_35px_rgba(1,41,84,0.12)]
-                focus-visible:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-[#012954]
-              "
+          return (
+            <Reveal
+              key={`${tutor.name}-${idx}`}
+              variant="blur-in"
+              delay={idx * 50}
+              className="w-full max-w-[260px]"
             >
+              <article
+                onClick={() => openEnquiry(tutor)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Book a free demo with ${tutor.name} from ${tutor.city}`}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEnquiry(tutor);
+                  }
+                }}
+                className="group relative flex h-full w-full cursor-pointer flex-col items-center overflow-hidden rounded-[22px] border border-slate-200/90 bg-white px-5 py-6 text-center shadow-[0_10px_28px_-14px_rgba(15,23,42,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_18px_36px_-14px_rgba(15,23,42,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              >
+                {/* Top Logo-Gradient Accent Rule */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-8 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-sky-500/60 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+                />
 
-              {/* Round Profile Image */}
-
-              {/* Default Round Profile Avatar */}
-              <div className="relative mb-5 h-32 w-32 shrink-0">
-                <div className="
-    flex h-full w-full items-end justify-center
-    overflow-hidden rounded-full
-    border-4 border-slate-100
-    bg-[#F0F4F8]
-    shadow-sm
-    transition-all duration-300
-    group-hover:border-blue-100
-  ">
-                  <svg
-                    className="h-24 w-24 text-[#C8D3E0]"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
-                  </svg>
+                {/* Squircle Avatar Frame */}
+                <div className="relative mb-4 flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-slate-200/90 bg-slate-50 text-slate-700 transition-all duration-300 group-hover:scale-105 group-hover:border-sky-200 group-hover:bg-sky-50/50">
+                  {tutor.img ? (
+                    <img
+                      src={tutor.img}
+                      alt={tutor.name}
+                      loading="lazy"
+                      className="h-full w-full rounded-2xl object-cover"
+                    />
+                  ) : (
+                    <span className="font-display text-xl font-extrabold tracking-tight bg-gradient-to-br from-[#0284C7] via-[#2563EB] to-[#7C3AED] bg-clip-text text-transparent">
+                      {getInitials(tutor.name)}
+                    </span>
+                  )}
                 </div>
 
-                {/* City Badge */}
-                <span className="
-    absolute -right-5 bottom-1
-    flex items-center gap-1
-    rounded-full border border-slate-200
-    bg-white px-2.5 py-1
-    text-[10px] font-semibold
-    text-[#012954] shadow-sm
-  ">
-                  <MapPin size={11} />
-                  {tutor.city}
+                {/* Location Pill */}
+                <span className="mb-2.5 inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                  <MapPin
+                    size={11}
+                    strokeWidth={2}
+                    className="text-sky-600"
+                    aria-hidden="true"
+                  />
+                  <span>{tutor.city}</span>
                 </span>
-              </div>
 
+                {/* Tutor Name */}
+                <h3 className="w-full truncate font-display text-base font-bold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-[#2563EB]">
+                  {tutor.name}
+                </h3>
 
-              {/* Tutor Name */}
-              <h3 className="
-                font-display text-base font-bold
-                text-[#012954]
-                transition-colors
-                group-hover:text-blue-700
-              ">
-                {tutor.name}
-              </h3>
+                {/* Subject */}
+                <p className="mt-1 mb-3.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-500">
+                  {tutor.shortSubject}
+                </p>
 
-              {/* Subject */}
-              <p className="mb-4 mt-1 text-xs text-slate-500">
-                {tutor.shortSubject}
-              </p>
+                {/* Star Rating */}
+                <div
+                  className="flex items-center justify-center gap-1"
+                  aria-label={`${ratingCount} out of 5 stars`}
+                >
+                  {Array.from({ length: 5 }).map((_, starIdx) => {
+                    const filled = starIdx < ratingCount;
+                    return (
+                      <Star
+                        key={starIdx}
+                        size={13}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                        className={
+                          filled
+                            ? 'fill-amber-400 text-amber-400'
+                            : 'text-slate-200'
+                        }
+                      />
+                    );
+                  })}
+                </div>
 
-              {/* Rating */}
-              <div
-                className="flex items-center gap-0.5 text-sm text-amber-400"
-                aria-label={`${tutor.stars} out of 5 stars`}
-              >
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={
-                      i < tutor.stars
-                        ? ''
-                        : 'text-slate-300'
-                    }
-                  >
-                    ★
-                  </span>
-                ))}
-              </div>
-
-              {/* Click Hint */}
-              <p className="
-                mt-4 text-[11px] font-semibold
-                text-slate-400
-                transition-colors
-                group-hover:text-[#012954]
-              ">
-                Book a Free Demo →
-              </p>
-
-            </article>
-          </Reveal>
-        ))}
-
+                {/* Action Cue */}
+                <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-slate-700 transition-colors duration-200 group-hover:text-[#2563EB]">
+                  <span>Book a Free Demo</span>
+                  <ArrowUpRight
+                    size={13}
+                    strokeWidth={2.2}
+                    className="text-sky-600 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );
