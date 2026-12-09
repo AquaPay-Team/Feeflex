@@ -559,6 +559,33 @@
   animation: tutor-reveal 1s 0.18s ease-out both;
 }
 
+@keyframes complianceOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes complianceFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-compliance-orbit {
+  animation: complianceOrbit 28s linear infinite;
+}
+
+.animate-compliance-float {
+  animation: complianceFloat 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
