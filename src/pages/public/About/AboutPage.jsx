@@ -16,22 +16,20 @@ import AboutMetricsGrid from '@/features/about/AboutMetricsGrid';
 import AboutGenesisSection from '@/features/about/AboutGenesisSection';
 import AboutEducationJourney from '@/features/about/AboutEducationJourney';
 
-/**
- * Glassmorphic FeeFlex About Company page preserving exact Genesis Strategy,
- * Metrics, and Pillars copy alongside light animations and an interactive education journey.
- */
-export default function AboutPage() {
-  return (
-    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-[#F1F5F9] pb-16">
-      {/* Subtle ambient washes */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-indigo-200/35 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-56 -left-24 h-96 w-96 rounded-full bg-violet-200/25 blur-3xl"
-      />
+const TRUST_PILLARS = [
+  {
+    icon: ShieldCheck,
+    label: '100% Verified Academic Profiles',
+  },
+  {
+    icon: ReceiptText,
+    label: 'Transparent Fee Ledgers & Receipts',
+  },
+  {
+    icon: GraduationCap,
+    label: 'Structured 1-on-1 & Group Learning',
+  },
+];
 
 export default function AboutPage() {
   const heroData = ABOUT_HERO ?? {};
