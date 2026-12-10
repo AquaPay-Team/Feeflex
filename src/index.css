@@ -372,6 +372,96 @@
   animation: popIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes complianceOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes complianceOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes complianceNodeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0.95;
+  }
+}
+
+.animate-compliance-orbit {
+  animation: complianceOrbitSlow 38s linear infinite;
+}
+
+.animate-compliance-orbit-reverse {
+  animation: complianceOrbitReverse 28s linear infinite;
+}
+
+.animate-compliance-float {
+  animation: complianceNodeFloat 7s ease-in-out infinite;
+}
+
+@keyframes complianceTilt {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-6px);
+  }
+}
+
+@keyframes complianceFlow {
+  0% {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(260px);
+    opacity: 0;
+  }
+}
+
+@keyframes complianceRipple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-compliance-tilt {
+  animation: complianceTilt 8s ease-in-out infinite;
+}
+
+.animate-compliance-flow {
+  animation: complianceFlow 4.5s ease-in-out infinite;
+}
+
+.animate-compliance-ripple {
+  animation: complianceRipple 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 .glass-nav {
   background: rgba(255, 255, 255, 0.58);
   backdrop-filter: blur(22px) saturate(180%);
