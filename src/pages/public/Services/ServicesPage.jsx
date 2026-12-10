@@ -42,11 +42,48 @@ export default function ServicesPage() {
   const finalService = SERVICES_DATA[3];
 
   return (
-    <main className="animate-page-enter min-h-screen overflow-x-clip bg-[#F7F4EE] pb-16">
-      <section className="border-b border-[#1F1B16]/8 bg-[#FDFBF7]">
-        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-[#F1F5F9] pb-16">
+      {/* Subtle ambient washes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-indigo-200/35 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-56 -left-24 h-96 w-96 rounded-full bg-emerald-200/25 blur-3xl"
+      />
+
+      {/* Distinct Animated Services Hero Banner */}
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-white/75 backdrop-blur-xl">
+        {/* Animated service-ecosystem grid & pulse accents */}
+        <div
+          aria-hidden="true"
+          className="animate-services-bg pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 overflow-hidden lg:block motion-reduce:animate-none"
+        >
+          <div
+            className="absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_70%_50%,black_20%,transparent_75%)]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(79,70,229,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(79,70,229,0.07) 1px, transparent 1px)',
+              backgroundSize: '36px 36px',
+            }}
+          />
+          <div className="animate-compliance-orbit absolute top-1/2 right-16 -mt-44 h-[352px] w-[352px] rounded-full border border-dashed border-indigo-500/20 motion-reduce:animate-none">
+            <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-indigo-500/50" />
+          </div>
+          <div className="animate-compliance-float absolute top-1/2 right-44 -mt-9 flex h-18 w-18 items-center justify-center rounded-2xl border border-slate-200/90 bg-white/90 shadow-[0_12px_30px_-10px_rgba(79,70,229,0.16)] backdrop-blur-md motion-reduce:animate-none">
+            <Layers className="h-8 w-8 text-indigo-600" strokeWidth={1.5} />
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent"
+        />
+
+        <div className="relative mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
           <div className="max-w-2xl">
-            <div className="text-xs font-medium text-[#7B7266]">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-wider text-indigo-700 uppercase">
+              <span aria-hidden="true" className="h-0.5 w-5 rounded-full bg-indigo-600" />
               <span>{SERVICES_HERO.eyebrow}</span>
             </div>
 
