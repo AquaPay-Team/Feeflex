@@ -226,11 +226,10 @@ export default function TutorSearchSection({
                 type="button"
                 onClick={() => handlePopularClick(chip)}
                 style={{ animationDelay: `${idx * 50}ms` }}
-                className={`animate-pop-in cursor-pointer rounded-full border px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 ${
-                  isSelected
+                className={`animate-pop-in cursor-pointer rounded-full border px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 ${isSelected
                     ? 'border-sky-200 bg-sky-50 text-sky-700 shadow-2xs'
                     : 'border-slate-200/80 bg-slate-50/80 text-slate-600 hover:border-slate-300 hover:bg-white hover:text-slate-900'
-                }`}
+                  }`}
               >
                 {chip.label}
               </button>
