@@ -42,34 +42,11 @@ export default function ServicesPage() {
   const finalService = SERVICES_DATA[3];
 
   return (
-    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-[#F1F5F9] pb-16">
-      {/* Subtle ambient washes */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-indigo-200/35 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-56 -left-24 h-96 w-96 rounded-full bg-emerald-200/25 blur-3xl"
-      />
-
-      {/* Distinct Animated Services Hero Banner */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-white/75 backdrop-blur-xl">
-        <img
-          src="/images/services-hero-bg.svg"
-          alt=""
-          aria-hidden="true"
-          className="animate-services-bg pointer-events-none absolute inset-0 h-full w-full object-cover object-right select-none motion-reduce:animate-none"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-transparent"
-        />
-
-        <div className="relative mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <main className="animate-page-enter min-h-screen overflow-x-clip bg-[#F7F4EE] pb-16">
+      <section className="border-b border-[#1F1B16]/8 bg-[#FDFBF7]">
+        <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-wider text-indigo-700 uppercase">
-              <span aria-hidden="true" className="h-0.5 w-5 rounded-full bg-indigo-600" />
+            <div className="text-xs font-medium text-[#7B7266]">
               <span>{SERVICES_HERO.eyebrow}</span>
             </div>
 

@@ -7,14 +7,6 @@ import tuitionZone1 from '@/assets/images/Tution_zone_1.png';
 import tuitionZone2 from '@/assets/images/Tution_zone_2.png';
 import tuitionZone3 from '@/assets/images/Tution_zone_3.png';
 
-export const NAV_LINKS = [
-  { label: 'Home', href: '#home', active: true },
-  { label: 'About Company', href: '#tutor-process', active: false },
-  { label: 'Tutors', href: '#recent-tutors', active: false },
-  { label: 'Services', href: '#subjects', active: false },
-  { label: 'Contact Us', href: '#footer', active: false },
-];
-
 export const HERO_SLIDES = [
   {
     badge: 'Welcome to FeeFlex Education',
@@ -84,15 +76,6 @@ export const SEARCH_OPTIONS = {
   ],
   feeRanges: ['Any Fee', '₹500 – ₹1,000 / hr', '₹1,000 – ₹2,000 / hr', '₹2,000+ / hr'],
 };
-
-export const SAMPLE_TUTORS = [
-  { name: 'Ms. Diksha Dwiwedi', subject: 'Informatics Practices & CS', location: 'Delhi', qual: 'Post Graduate (MCA)', fee: '₹1,000 – ₹2,000 / hr', rating: '4.9' },
-  { name: 'Raja Kumar', subject: 'Physics & IIT-JEE', location: 'Patna', qual: 'B.Tech • Subject Specialist', fee: '₹1,000 – ₹2,000 / hr', rating: '5.0' },
-  { name: 'RAJAT MISHRA', subject: 'Chemistry & MED-NEET', location: 'Chandigarh', qual: 'M.Sc Chemistry', fee: '₹2,000+ / hr', rating: '4.9' },
-  { name: 'Deepika', subject: 'Maths & Science (VI-X)', location: 'Delhi', qual: 'B.Sc, B.Ed Certified', fee: '₹500 – ₹1,000 / hr', rating: '4.7' },
-  { name: 'Samiksha', subject: 'English & French', location: 'Gurgaon', qual: 'Post Graduate', fee: '₹1,000 – ₹2,000 / hr', rating: '4.8' },
-  { name: 'T.KIRAN', subject: 'Computer Science & Python', location: 'Jaipur', qual: 'Graduate (B.E)', fee: '₹500 – ₹1,000 / hr', rating: '4.8' },
-];
 
 export const RECENT_TUTORS = [
   {
@@ -294,30 +277,4 @@ export const REVIEWS = [
     halfStar: false,
     text: '"FeeFlex connects educators directly with motivated learners in our city. Scheduling demo sessions and keeping parents updated on weekly test progress has never been simpler."',
   },
-];
-
-export const SERVING_AREA_GRID = [
-  'Delhi',
-  'Mohali',
-  'Gurgaon',
-  'Panchkula',
-  'Faridabad',
-  'Jaipur',
-  'Noida',
-  'Ghaziabad',
-  'Patna',
-  'Chandigarh',
-];
-
-export const ENQUIRY_CITIES = [
-  'Delhi',
-  'Gurgaon',
-  'Noida',
-  'Faridabad',
-  'Ghaziabad',
-  'Chandigarh',
-  'Mohali',
-  'Panchkula',
-  'Patna',
-  'Jaipur',
 ];

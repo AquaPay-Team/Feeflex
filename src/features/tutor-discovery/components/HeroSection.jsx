@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { HERO_SLIDES } from '@/data/landingData.js';
 
 const SLIDE_INTERVAL_MS = 2000;
@@ -174,7 +174,7 @@ export default function HeroSection() {
                 aria-hidden={dupIndex === 1}
               >
                 <div className="flex items-center gap-2.5 whitespace-nowrap">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
+                  {/* <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]" /> */}
                   <span className="font-bold text-slate-800">
                     Book Free Demo Class
                   </span>
@@ -183,10 +183,10 @@ export default function HeroSection() {
                   </span>
                 </div>
 
-                <span className="text-blue-400">✦</span>
+                {/* <span className="text-blue-400">*</span> */}
 
                 <div className="flex items-center gap-2.5 whitespace-nowrap">
-                  <span className="h-2 w-2 rounded-full bg-indigo-500" />
+                  {/* <span className="h-2 w-2 rounded-full bg-indigo-500" /> */}
                   <span className="font-bold text-slate-800">
                     Verified Educators
                   </span>
@@ -195,10 +195,10 @@ export default function HeroSection() {
                   </span>
                 </div>
 
-                <span className="text-blue-400">✦</span>
+                {/* <span className="text-blue-400">✦</span> */}
 
                 <div className="flex items-center gap-2.5 whitespace-nowrap">
-                  <span className="h-2 w-2 rounded-full bg-sky-500" />
+                  {/* <span className="h-2 w-2 rounded-full bg-sky-500" /> */}
                   <span className="font-bold text-slate-800">
                     Zero Commitment
                   </span>
@@ -207,7 +207,7 @@ export default function HeroSection() {
                   </span>
                 </div>
 
-                <span className="text-blue-400">✦</span>
+                {/* <span className="text-blue-400">✦</span> */}
               </div>
             ))}
           </div>
