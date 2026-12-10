@@ -1,9 +1,10 @@
+
 import { useEffect } from 'react';
 import AuthPortalShell from '@/features/authentication/AuthPortalShell';
 import SignUpForm from '@/features/authentication/SignUpForm';
 
 /**
- * FeeFlex Education Portal Tutor Registration (Sign Up) page rendered inside PublicLayout.
+ * FeeFlex Education Portal Tutor Registration page.
  */
 export default function SignUpPage() {
   useEffect(() => {
