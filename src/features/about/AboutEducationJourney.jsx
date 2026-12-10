@@ -8,8 +8,8 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
-import groupStudyImg from '@/assets/images/group-study.jpg';
-import studentTeacherImg from '@/assets/images/student-with-teacher.jpg';
+import groupStudyImg from '@/assets/images/group-study.png';
+import studentTeacherImg from '@/assets/images/student-with-teacher.png';
 import aboutEcosystemImg from '@/assets/images/about-ecosystem.jpg';
 import { STAKEHOLDER_JOURNEYS } from '@/data/aboutData';
 

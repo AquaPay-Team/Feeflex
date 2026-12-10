@@ -1,20 +1,19 @@
 import TutorCard from './TutorCard';
 
-/**
- * Responsive tutor list supporting Grid and List display modes with clean empty-state handling.
- */
 export default function TutorGrid({
   tutors,
   onSelectTutor,
   onResetFilters,
   savedIds = [],
   onToggleSave,
-  viewMode = 'grid',
+  compareIds = [],
+  onToggleCompare,
+  viewMode = 'list',
 }) {
   if (!tutors.length) {
     return (
-      <div className="rounded-2xl border border-white/80 bg-white/75 px-6 py-12 text-center shadow-xs ring-1 ring-slate-900/5 backdrop-blur-xl">
-        <h3 className="font-display text-[20px] font-semibold text-slate-900">
+      <div className="rounded-2xl border border-slate-200/80 bg-white px-6 py-14 text-center shadow-xs">
+        <h3 className="font-display text-[20px] font-bold text-slate-900">
           No tutors match your selected filters
         </h3>
         <p className="mx-auto mt-2 max-w-md text-[14px] text-slate-600">
@@ -23,7 +22,7 @@ export default function TutorGrid({
         <button
           type="button"
           onClick={onResetFilters}
-          className="mt-5 inline-flex h-10 items-center justify-center rounded-lg bg-blue-600 px-5 text-[14px] font-medium text-white transition-colors hover:bg-blue-700"
+          className="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-blue-600 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-blue-700"
         >
           Clear All Filters
         </button>
@@ -39,15 +38,16 @@ export default function TutorGrid({
           : 'grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3'
       }
     >
-      {tutors.map((tutor, index) => (
+      {tutors.map((tutor) => (
         <TutorCard
           key={tutor.id}
           tutor={tutor}
           onSelectTutor={onSelectTutor}
           isSaved={savedIds.includes(tutor.id)}
           onToggleSave={onToggleSave}
+          isCompared={compareIds.includes(tutor.id)}
+          onToggleCompare={onToggleCompare}
           viewMode={viewMode}
-          animationIndex={index}
         />
       ))}
     </div>

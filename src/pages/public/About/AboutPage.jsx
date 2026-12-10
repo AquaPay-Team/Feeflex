@@ -7,9 +7,9 @@ import {
   GraduationCap,
 } from 'lucide-react';
 
-import groupStudyImg from '@/assets/images/group-study.jpg';
+import groupStudyImg from '@/assets/images/group-study.png';
 import feePaymentImg from '@/assets/images/Education-fee-payment-mobile.png';
-import studentTeacherImg from '@/assets/images/student-with-teacher.jpg';
+import studentTeacherImg from '@/assets/images/student-with-teacher.png';
 
 import { ABOUT_HERO } from '@/data/aboutData';
 import AboutMetricsGrid from '@/features/about/AboutMetricsGrid';
