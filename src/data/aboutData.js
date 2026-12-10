@@ -5,41 +5,6 @@ export const ABOUT_HERO = {
     'Reimagining how modern student segments discover verified educational profiles and navigate academic tuition payment tracking seamlessly.',
 };
 
-export const ABOUT_METRICS = [
-  {
-    id: 'verified-tutors',
-    value: '100%',
-    label: 'VERIFIED TUTORS',
-    iconKey: 'verified',
-    accent: 'blue',
-    linkedPillarId: 'absolute-verification',
-  },
-  {
-    id: 'ledger-tracking',
-    value: '24/7',
-    label: 'LEDGER TRACKING',
-    iconKey: 'clock',
-    accent: 'indigo',
-    linkedPillarId: 'financial-clarity',
-  },
-  {
-    id: 'hidden-processing',
-    value: 'Zero',
-    label: 'HIDDEN PROCESSING',
-    iconKey: 'shield',
-    accent: 'sky',
-    linkedPillarId: 'financial-clarity',
-  },
-  {
-    id: 'direct-settlement',
-    value: 'Direct',
-    label: 'DIRECT SETTLEMENT',
-    iconKey: 'settlement',
-    accent: 'emerald',
-    linkedPillarId: 'structured-continuity',
-  },
-];
-
 export const GENESIS_STRATEGY = {
   heading: 'Our Genesis Strategy',
   paragraphs: [
