@@ -88,9 +88,9 @@ function SubjectCard({ category, selectedSubject, onSelectSubject }) {
     expanded || !canCollapse
       ? category.subjects
       : category.subjects.filter((item, index) => {
-          const value = typeof item === 'string' ? item : item.value;
-          return index < COLLAPSED_COUNT || value === selectedSubject;
-        });
+        const value = typeof item === 'string' ? item : item.value;
+        return index < COLLAPSED_COUNT || value === selectedSubject;
+      });
 
   return (
     <article className="group flex h-full w-full flex-col rounded-[22px] bg-white p-2.5 ring-1 ring-slate-200 transition-shadow duration-300 hover:shadow-[0_20px_40px_-24px_rgba(37,99,235,0.3)] motion-reduce:transition-none">
@@ -149,11 +149,10 @@ function SubjectCard({ category, selectedSubject, onSelectSubject }) {
                   type="button"
                   onClick={() => onSelectSubject(value)}
                   aria-pressed={isSelected}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border py-1.5 pl-3 pr-2.5 text-[13px] font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none ${
-                    isSelected
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border py-1.5 pl-3 pr-2.5 text-[13px] font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none ${isSelected
                       ? 'border-transparent bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#7C3AED] text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.5)]'
                       : `border-slate-200 bg-white text-slate-700 ${meta.chipHover}`
-                  }`}
+                    }`}
                 >
                   <span>{label}</span>
                   {isSelected ? (
@@ -179,9 +178,8 @@ function SubjectCard({ category, selectedSubject, onSelectSubject }) {
               size={14}
               strokeWidth={2.2}
               aria-hidden="true"
-              className={`transition-transform duration-200 motion-reduce:transition-none ${
-                expanded ? 'rotate-180' : ''
-              }`}
+              className={`transition-transform duration-200 motion-reduce:transition-none ${expanded ? 'rotate-180' : ''
+                }`}
             />
           </button>
         )}

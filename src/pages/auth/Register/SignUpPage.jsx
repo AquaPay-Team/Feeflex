@@ -1,6 +1,4 @@
-
 import { useEffect } from 'react';
-import AuthPortalShell from '@/features/authentication/AuthPortalShell';
 import SignUpForm from '@/features/authentication/SignUpForm';
 
 /**
@@ -11,13 +9,5 @@ export default function SignUpPage() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
-  return (
-    <AuthPortalShell
-      mode="signup"
-      heading="Tutor Registration"
-      subheading="Create an educator profile. A temporary dashboard password will be generated systematically and emailed directly to the tutor."
-    >
-      <SignUpForm />
-    </AuthPortalShell>
-  );
+  return <SignUpForm />;
 }
