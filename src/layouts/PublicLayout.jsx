@@ -76,122 +76,120 @@ export default function PublicLayout({ children }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F1F5F9] text-slate-900">
-      
-<header className="mx-5 sticky top-2 z-50 rounded-xl border-b border-white/50 bg-white/5 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-2xl">
-  <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 
-    {/* Logo */}
-    <Link
-      to="/"
-      className="flex shrink-0 items-center rounded-xl transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2"
-      aria-label="FeeFlex Home"
-    >
-      <img
-        src="/logo.png"
-        alt="FeeFlex — Find Tutors. Pay Smart."
-        className="h-9 w-auto object-contain sm:h-10"
-      />
-    </Link>
+      <header className="mx-5 sticky top-2 z-50 rounded-xl border-b border-white/50 bg-white/5 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-2xl">
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
 
-    {/* Desktop Navigation */}
-    <nav
-      aria-label="Primary navigation"
-      className="hidden items-center gap-1 rounded-full border border-white/80 bg-white/40 p-1 shadow-sm ring-1 ring-slate-200/50 lg:flex"
-    >
-      {NAV_ITEMS.map((item) => (
-        <NavLink
-          key={item.to}
-          to={item.to}
-          end={item.to === '/'}
-          className={({ isActive }) =>
-            `group relative inline-flex h-10 items-center rounded-full px-4 text-[13px] font-medium transition-all duration-300 ${
-              isActive
-                ? 'bg-white text-blue-700 shadow-sm ring-1 ring-slate-200/70'
-                : 'text-slate-600 hover:bg-white/70 hover:text-blue-700'
-            }`
-          }
-        >
-          {item.label}
-        </NavLink>
-      ))}
-    </nav>
-
-    {/* Desktop Actions */}
-    <div className="hidden items-center gap-2.5 lg:flex">
-      <Link
-        to="/signup"
-        className="inline-flex h-10 items-center justify-center rounded-full border border-blue-200/80 bg-white/50 px-5 text-[13px] font-semibold text-blue-700 shadow-sm transition-all duration-300 hover:border-blue-300 hover:bg-blue-50/80"
-      >
-        Sign Up
-      </Link>
-
-      <Link
-        to="/login"
-        className="inline-flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-blue-500 px-5 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(37,99,235,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_7px_20px_rgba(37,99,235,0.28)]"
-      >
-        Log In
-      </Link>
-    </div>
-
-    {/* Mobile Menu Button */}
-    <button
-      type="button"
-      onClick={() => setMobileMenuOpen((prev) => !prev)}
-      aria-expanded={mobileMenuOpen}
-      aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/80 bg-white/60 text-slate-700 shadow-sm ring-1 ring-slate-200/60 transition-all hover:bg-white lg:hidden"
-    >
-      {mobileMenuOpen ? (
-        <X className="h-5 w-5" aria-hidden="true" />
-      ) : (
-        <Menu className="h-5 w-5" aria-hidden="true" />
-      )}
-    </button>
-  </div>
-
-  {/* Mobile Navigation */}
-  {mobileMenuOpen && (
-    <div className="border-t border-white/70 bg-white/75 px-4 py-5 shadow-[0_12px_25px_rgba(15,23,42,0.06)] backdrop-blur-2xl lg:hidden">
-      <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
-        {NAV_ITEMS.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.to === '/'}
-            onClick={() => setMobileMenuOpen(false)}
-            className={({ isActive }) =>
-              `flex h-11 items-center rounded-xl px-4 text-sm font-medium transition-all ${
-                isActive
-                  ? 'bg-blue-50/90 text-blue-700 shadow-sm'
-                  : 'text-slate-700 hover:bg-white/80 hover:text-blue-700'
-              }`
-            }
+          {/* Logo */}
+          <Link
+            to="/"
+            className="flex shrink-0 items-center rounded-xl transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2"
+            aria-label="FeeFlex Home"
           >
-            {item.label}
-          </NavLink>
-        ))}
-      </nav>
+            <img
+              src="/logo.png"
+              alt="FeeFlex — Find Tutors. Pay Smart."
+              className="h-9 w-auto object-contain sm:h-10"
+            />
+          </Link>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-200/60 pt-4">
-        <Link
-          to="/signup"
-          onClick={() => setMobileMenuOpen(false)}
-          className="inline-flex h-11 items-center justify-center rounded-xl border border-blue-200 bg-white/70 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50"
-        >
-          Sign Up
-        </Link>
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-1 rounded-full border border-white/80 bg-white/40 p-1 shadow-sm ring-1 ring-slate-200/50 lg:flex"
+          >
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `group relative inline-flex h-10 items-center rounded-full px-4 text-[13px] font-medium transition-all duration-300 ${isActive
+                    ? 'bg-white text-blue-700 shadow-sm ring-1 ring-slate-200/70'
+                    : 'text-slate-600 hover:bg-white/70 hover:text-blue-700'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
-        <Link
-          to="/login"
-          onClick={() => setMobileMenuOpen(false)}
-          className="inline-flex h-11 items-center justify-center rounded-xl bg-blue-600 text-sm font-semibold text-white shadow-md shadow-blue-600/15 transition-colors hover:bg-blue-700"
-        >
-          Log In
-        </Link>
-      </div>
-    </div>
-  )}
-</header>
+          {/* Desktop Actions */}
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <Link
+              to="/signup"
+              className="inline-flex h-10 items-center justify-center rounded-full border border-blue-200/80 bg-white/50 px-5 text-[13px] font-semibold text-blue-700 shadow-sm transition-all duration-300 hover:border-blue-300 hover:bg-blue-50/80"
+            >
+              Sign Up
+            </Link>
+
+            <Link
+              to="/login"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-blue-500 px-5 text-[13px] font-semibold text-white shadow-[0_4px_14px_rgba(37,99,235,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_7px_20px_rgba(37,99,235,0.28)]"
+            >
+              Log In
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/80 bg-white/60 text-slate-700 shadow-sm ring-1 ring-slate-200/60 transition-all hover:bg-white lg:hidden"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <div className="border-t border-white/70 bg-white/75 px-4 py-5 shadow-[0_12px_25px_rgba(15,23,42,0.06)] backdrop-blur-2xl lg:hidden">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `flex h-11 items-center rounded-xl px-4 text-sm font-medium transition-all ${isActive
+                      ? 'bg-blue-50/90 text-blue-700 shadow-sm'
+                      : 'text-slate-700 hover:bg-white/80 hover:text-blue-700'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-200/60 pt-4">
+              <Link
+                to="/signup"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex h-11 items-center justify-center rounded-xl border border-blue-200 bg-white/70 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50"
+              >
+                Sign Up
+              </Link>
+
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex h-11 items-center justify-center rounded-xl bg-blue-600 text-sm font-semibold text-white shadow-md shadow-blue-600/15 transition-colors hover:bg-blue-700"
+              >
+                Log In
+              </Link>
+            </div>
+          </div>
+        )}
+      </header>
 
 
       <PublicLayoutContext.Provider value={layoutContextValue}>
