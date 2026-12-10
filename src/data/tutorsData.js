@@ -73,7 +73,7 @@ export const SERVING_AREAS = [
   'Kakinada',
 ];
 
-export const TUTORS_DATA = [
+const RAW_TUTORS_DATA = [
   {
     "id": "tut-101",
     "name": "Sonal Kanchalwar",
@@ -1936,4 +1936,54 @@ export const TUTORS_DATA = [
     "installmentMonths": 2,
     "bio": "Profile verification in progress. Focused mentorship, structured revision sheets, and flexible monthly fee plans."
   }
+];
+
+const PAGE_ONE_FEATURED_IDS = [
+  'tut-115',
+  'tut-140',
+  'tut-119',
+  'tut-159',
+  'tut-125',
+  'tut-168',
+  'tut-179',
+  'tut-180',
+  'tut-139',
+  'tut-144',
+  'tut-185',
+  'tut-190',
+];
+
+const PREVIOUS_PAGE_ONE_IDS = new Set([
+  'tut-101',
+  'tut-102',
+  'tut-103',
+  'tut-104',
+  'tut-105',
+  'tut-106',
+  'tut-107',
+  'tut-108',
+  'tut-109',
+  'tut-110',
+  'tut-111',
+  'tut-112',
+]);
+
+const featuredFirst = PAGE_ONE_FEATURED_IDS.map((id) =>
+  RAW_TUTORS_DATA.find((t) => t.id === id)
+).filter(Boolean);
+
+const featuredSet = new Set(PAGE_ONE_FEATURED_IDS);
+
+const middleTutors = RAW_TUTORS_DATA.filter(
+  (t) => !featuredSet.has(t.id) && !PREVIOUS_PAGE_ONE_IDS.has(t.id)
+);
+
+const movedToEndTutors = RAW_TUTORS_DATA.filter((t) =>
+  PREVIOUS_PAGE_ONE_IDS.has(t.id)
+);
+
+export const TUTORS_DATA = [
+  ...featuredFirst,
+  ...middleTutors,
+  ...movedToEndTutors,
 ];
