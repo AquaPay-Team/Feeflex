@@ -101,6 +101,20 @@ export default function TutorsPage({ enablePayFeature = false }) {
     [compareIds]
   );
 
+  useEffect(() => {
+    if (!compareModalOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [compareModalOpen]);
+
+  const comparedTutors = useMemo(
+    () => TUTORS_DATA.filter((t) => compareIds.includes(t.id)),
+    [compareIds]
+  );
+
   const handlePageChange = (nextPage) => {
     setCurrentPage(nextPage);
     gridTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
