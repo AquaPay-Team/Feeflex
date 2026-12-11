@@ -155,8 +155,6 @@ export const SERVICES_DATA = [
         text: 'Funds are routed with transparent protection protocols, released perfectly in tune with scheduled educational delivery.',
       },
     ],
-    ctaLabel: 'See How Fee Protection Works', 
-    ctaTo: '/how-it-works',
     rightCalloutBlock: {
       title: 'Payment Safety Safeguards',
       body: 'All operational payment channels running through the FeeFlex engine comply strictly with standard processing protocols. Your sensitive information is safeguarded via encrypted network layers, guaranteeing that financial records and transaction logs stay fully protected round-the-clock.',
