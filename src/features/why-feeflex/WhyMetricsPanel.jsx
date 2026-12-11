@@ -1,25 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Target, TrendingUp, Users } from 'lucide-react';
+import { SurfaceCard } from '@/features/compliance/ComplianceSections';
 
-const CARD_STYLES = {
-  blue: {
-    surface: 'from-blue-50/95 via-white/90 to-white border-blue-200/80',
-    num: 'text-blue-700',
-    iconBox: 'bg-blue-600 text-white',
-    bar: 'bg-blue-600 w-4/5',
-  },
-  indigo: {
-    surface: 'from-indigo-50/95 via-white/90 to-white border-indigo-200/80',
-    num: 'text-indigo-700',
-    iconBox: 'bg-indigo-600 text-white',
-    bar: 'bg-indigo-600 w-full',
-  },
-  emerald: {
-    surface: 'from-emerald-50/95 via-white/90 to-white border-emerald-200/80',
-    num: 'text-emerald-700',
-    iconBox: 'bg-emerald-600 text-white',
-    bar: 'bg-emerald-600 w-3/4',
-  },
+const BAR_WIDTHS = {
+  blue: 'w-4/5',
+  indigo: 'w-full',
+  emerald: 'w-3/4',
 };
 
 const ICON_MAP = {
@@ -62,45 +48,46 @@ function AnimatedRate({ target = 74 }) {
 }
 
 /**
- * Distinct pastel-tinted vertical stat cards for Indian supplementary education metrics.
+ * Vertical stat cards styled with the Privacy & Compliance SurfaceCard theme.
  */
 export default function WhyMetricsPanel({ metrics }) {
   return (
     <div className="flex h-full flex-col justify-between gap-4">
       {metrics.map((metric, idx) => {
         const Icon = ICON_MAP[metric.iconKey] || Users;
-        const theme = CARD_STYLES[metric.accent] || CARD_STYLES.blue;
+        const barWidth = BAR_WIDTHS[metric.accent] || 'w-4/5';
 
         return (
-          <div
+          <SurfaceCard
             key={metric.id}
-            style={{ animationDelay: `${idx * 70}ms` }}
-            className={`animate-card-reveal flex-1 rounded-2xl border bg-gradient-to-br p-6 shadow-xs backdrop-blur-xl transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${theme.surface}`}
+            interactive
+            className="flex flex-1 flex-col justify-between p-6"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div
+              style={{ animationDelay: `${idx * 70}ms` }}
+              className="flex items-start justify-between gap-4"
+            >
               <div>
-                <p
-                  className={`font-display text-[32px] leading-none font-extrabold tracking-tight tabular-nums sm:text-[36px] ${theme.num}`}
-                >
+                <p className="font-display text-[32px] leading-none font-extrabold tracking-tight text-slate-950 tabular-nums sm:text-[36px]">
                   {metric.value === '74%' ? <AnimatedRate target={74} /> : metric.value}
                 </p>
-                <p className="mt-2 text-[11px] font-semibold tracking-wider text-slate-600 uppercase">
+                <p className="mt-2 text-[11px] font-bold tracking-[0.12em] text-slate-500 uppercase">
                   {metric.label}
                 </p>
               </div>
 
               <span
                 aria-hidden="true"
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-xs ${theme.iconBox}`}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50 text-slate-900 transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 group-hover:border-transparent group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-blue-500 group-hover:text-white motion-reduce:transition-none"
               >
                 <Icon className="h-4 w-4" />
               </span>
             </div>
 
-            <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-slate-200/70">
-              <div className={`h-full rounded-full ${theme.bar}`} />
+            <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-slate-200/80">
+              <div className={`h-full rounded-full bg-gradient-to-r from-purple-600 to-blue-500 ${barWidth}`} />
             </div>
-          </div>
+          </SurfaceCard>
         );
       })}
     </div>
