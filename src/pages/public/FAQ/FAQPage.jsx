@@ -71,7 +71,7 @@ export default function FAQPage() {
                   onClick={() => setSelectedCategory('all')}
                   className={`flex cursor-pointer items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 ${
                     selectedCategory === 'all'
-                      ? 'bg-[#012954] text-white'
+                      ? 'bg-gradient-to-r from-purple-600 to-blue-500 text-white shadow-xs'
                       : 'text-[#5E554A] hover:bg-[#EFE9DF]/60 hover:text-[#1F1B16]'
                   }`}
                 >
@@ -95,7 +95,7 @@ export default function FAQPage() {
                       onClick={() => setSelectedCategory(category.id)}
                       className={`flex cursor-pointer items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 ${
                         active
-                          ? 'bg-[#012954] text-white'
+                          ? 'bg-gradient-to-r from-purple-600 to-blue-500 text-white shadow-xs'
                           : 'text-[#5E554A] hover:bg-[#EFE9DF]/60 hover:text-[#1F1B16]'
                       }`}
                     >

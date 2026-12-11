@@ -3,11 +3,13 @@ import {
   AlertCircle,
   AlertTriangle,
   ArrowRight,
+  Award,
   BadgeCheck,
   Calculator,
   CalendarX2,
   ChevronDown,
   Clock,
+  Compass,
   Cookie,
   Database,
   ExternalLink,
@@ -30,6 +32,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  TrendingUp,
   UserCheck,
   UserCog,
   Users,
@@ -41,10 +44,12 @@ import { COMPLIANCE_NAV_LINKS } from '@/data/complianceData';
 export const COMPLIANCE_ICONS = {
   alertCircle: AlertCircle,
   alertTriangle: AlertTriangle,
+  award: Award,
   badgeCheck: BadgeCheck,
   calculator: Calculator,
   calendarX: CalendarX2,
   clock: Clock,
+  compass: Compass,
   cookie: Cookie,
   database: Database,
   externalLink: ExternalLink,
@@ -65,6 +70,7 @@ export const COMPLIANCE_ICONS = {
   shield: Shield,
   shieldCheck: ShieldCheck,
   sliders: SlidersHorizontal,
+  trendingUp: TrendingUp,
   userCheck: UserCheck,
   userCog: UserCog,
   users: Users,
@@ -74,7 +80,7 @@ export const COMPLIANCE_ICONS = {
  * Shared architectural surface card with smooth hover / keyboard focus-within elevation
  * and subtle text motion support.
  */
-function SurfaceCard({
+export function SurfaceCard({
   as: Component = 'article',
   interactive = false,
   className = '',
@@ -170,7 +176,7 @@ const FLOATING_DOTS = [
 /**
  * Simple, lightweight animated background shared across all privacy and compliance hero sections.
  */
-function ComplianceBackdrop() {
+export function ComplianceBackdrop() {
   return (
     <div
       aria-hidden="true"
@@ -226,6 +232,7 @@ export function ComplianceHero({
   imageAlt: _imageAlt,
   primaryCta = { to: '/contact', label: 'Contact Support' },
   secondaryCta = { href: '#compliance-details', label: 'Read Full Policy' },
+  showNav = true,
 }) {
   return (
     <section aria-labelledby={headingId} className="pb-6">
@@ -241,7 +248,7 @@ export function ComplianceHero({
             >
               <span>{title}</span>
               {titleAccent && (
-                <span className="mt-1 block text-[#012954]">
+                <span className="mt-1 block bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">
                   {titleAccent}
                 </span>
               )}
@@ -254,7 +261,7 @@ export function ComplianceHero({
             <div className="animate-hero-sub mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to={primaryCta.to}
-                className="group/btn inline-flex h-11 items-center gap-2 rounded-lg bg-[#012954] px-5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#023870] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#012954] motion-reduce:transition-none"
+                className="group/btn inline-flex h-11 items-center gap-2 rounded-lg bg-gradient-to-r from-purple-600 to-blue-500 px-5 text-sm font-medium text-white shadow-[0_4px_14px_rgba(37,99,235,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:from-purple-700 hover:to-blue-600 hover:shadow-[0_7px_20px_rgba(37,99,235,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none"
               >
                 <span>{primaryCta.label}</span>
                 <ArrowRight
@@ -296,25 +303,27 @@ export function ComplianceHero({
         </div>
       </div>
 
-      <nav
-        aria-label="Privacy and compliance pages"
-        className="mx-auto mt-5 flex max-w-[1440px] flex-wrap items-center justify-center gap-2 px-4 sm:px-6 lg:px-8"
-      >
-        {COMPLIANCE_NAV_LINKS.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            className={({ isActive }) =>
-              `rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#012954] sm:text-[13px] ${isActive
-                ? 'border-[#012954] bg-[#012954] text-white'
-                : 'border-[#1F1B16]/10 bg-white text-[#5E554A] hover:border-[#1F1B16]/25 hover:text-[#1F1B16]'
-              }`
-            }
-          >
-            {item.label}
-          </NavLink>
-        ))}
-      </nav>
+      {showNav && (
+        <nav
+          aria-label="Privacy and compliance pages"
+          className="mx-auto mt-5 flex max-w-[1440px] flex-wrap items-center justify-center gap-2 px-4 sm:px-6 lg:px-8"
+        >
+          {COMPLIANCE_NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `rounded-lg border px-3.5 py-2 text-xs font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:text-[13px] ${isActive
+                  ? 'border-transparent bg-gradient-to-r from-purple-600 to-blue-500 text-white shadow-xs'
+                  : 'border-[#1F1B16]/10 bg-white text-[#5E554A] hover:border-[#1F1B16]/25 hover:text-[#1F1B16]'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+      )}
     </section>
   );
 }
@@ -386,8 +395,10 @@ export function ComplianceMetricsGrid({ metrics = [], ariaLabel }) {
                     transition-all duration-300
                     group-hover:scale-110
                     group-hover:-rotate-3
-                    group-hover:border-slate-900
-                    group-hover:bg-slate-900
+                    group-hover:border-transparent
+                    group-hover:bg-gradient-to-r
+                    group-hover:from-purple-600
+                    group-hover:to-blue-500
                     group-hover:text-white
                     motion-reduce:transition-none
                   "
@@ -432,7 +443,9 @@ export function ComplianceMetricsGrid({ metrics = [], ariaLabel }) {
                     bg-slate-200
                     transition-all duration-300
                     group-hover:w-14
-                    group-hover:bg-slate-900
+                    group-hover:bg-gradient-to-r
+                    group-hover:from-purple-600
+                    group-hover:to-blue-500
                   "
                 />
               </article>
@@ -500,7 +513,7 @@ export function ComplianceSplitSection({
               <Reveal variant="fade-up" delay={260}>
                 <div className="mt-7 rounded-xl border border-[#1F1B16]/10 bg-[#FDFBF7] p-5">
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#012954] text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-purple-600 to-blue-500 text-white">
                       <ShieldCheck className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                     </div>
                     <div>
@@ -551,7 +564,7 @@ export function ComplianceSplitSection({
                         <div className="flex items-center gap-3">
                           <div
                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-[transform,background-color,color,border-color] duration-200 group-hover/item:scale-105 motion-reduce:transition-none ${isOpen
-                                ? 'bg-slate-900 text-white shadow-2xs'
+                                ? 'bg-gradient-to-r from-purple-600 to-blue-500 text-white shadow-2xs'
                                 : 'border border-slate-200/90 bg-white text-slate-900'
                               }`}
                           >
@@ -633,7 +646,7 @@ export function ComplianceExtraSection({ extraSection }) {
                 <div className="relative">
                   {/* Top Utility Row: Brand Icon Badge + Pill Step Tag */}
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/90 bg-slate-50 text-slate-900 shadow-2xs transition-[transform,border-color,background-color,color,box-shadow] duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3 group-hover:border-transparent group-hover:bg-slate-900 group-hover:text-white group-hover:shadow-md group-hover:shadow-slate-950/15 group-focus-within:scale-105 group-focus-within:border-transparent group-focus-within:bg-slate-900 group-focus-within:text-white motion-reduce:transition-none">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/90 bg-slate-50 text-slate-900 shadow-2xs transition-[transform,border-color,background-color,color,box-shadow] duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3 group-hover:border-transparent group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-blue-500 group-hover:text-white group-hover:shadow-md group-hover:shadow-blue-500/20 group-focus-within:scale-105 group-focus-within:border-transparent group-focus-within:bg-gradient-to-r group-focus-within:from-purple-600 group-focus-within:to-blue-500 group-focus-within:text-white motion-reduce:transition-none">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
 
@@ -659,7 +672,7 @@ export function ComplianceExtraSection({ extraSection }) {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-6 rounded-full bg-slate-200 transition-all duration-300 group-hover:w-10 group-hover:bg-slate-900 motion-reduce:transition-none"
+                    className="h-1.5 w-6 rounded-full bg-slate-200 transition-all duration-300 group-hover:w-10 group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-blue-500 motion-reduce:transition-none"
                   />
                 </div>
               </SurfaceCard>
@@ -683,7 +696,7 @@ export function GrievanceRedressalCard({ grievance }) {
       <Reveal variant="fade-up">
         <SurfaceCard className="p-6 sm:p-9">
           <div className="flex flex-col gap-4 border-b border-slate-200/80 pb-5 sm:flex-row sm:items-center">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-xs transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3 motion-reduce:transition-none">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-purple-600 to-blue-500 text-white shadow-xs transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3 motion-reduce:transition-none">
               <ShieldCheck className="h-6 w-6" aria-hidden="true" />
             </div>
             <div className="min-w-0">
