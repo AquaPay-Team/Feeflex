@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import {
+  ArrowDownRight,
   ArrowUpRight,
   AtSign,
+  Check,
+  Copy,
   Headset,
   Phone,
   ShieldCheck,
 } from 'lucide-react';
+import contactHeroImg from '@/assets/images/contact-support-hero.png';
 import {
   CONTACT_HERO,
   DIRECT_CHANNELS,
@@ -18,21 +22,26 @@ import SupportInsightsPanel from '@/features/contact/SupportInsightsPanel';
 import Toast from '@/components/feedback/Toast';
 
 /**
- * Production-ready glassmorphic FeeFlex Contact & Support page with contact-themed
- * hero animations, live SLA status, FAQ accordion, session ticket tracker, and direct email/call modals.
+ * Redesigned modern FeeFlex Contact & Support page with large blended background hero mashup,
+ * sculpted asymmetric cards (no top border lines), and full ticket workflow.
  */
 export default function ContactPage() {
   const [directAction, setDirectAction] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [recentTickets, setRecentTickets] = useState([]);
   const [toastMessage, setToastMessage] = useState('');
+  const [copiedChannel, setCopiedChannel] = useState('');
 
-  const handleSelectDeskCategory = (category) => {
-    setSelectedCategory(category);
+  const scrollToForm = () => {
     const formEl = document.getElementById('helpdesk-ticket-form');
     if (formEl) {
       formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  };
+
+  const handleSelectDeskCategory = (category) => {
+    setSelectedCategory(category);
+    scrollToForm();
   };
 
   const handleTicketSubmitted = (ticketRecord, message) => {
@@ -44,59 +53,83 @@ export default function ContactPage() {
     }
   };
 
-  return (
-    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-[#F1F5F9] pb-16">
-      {/* Subtle ambient washes */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-sky-200/35 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-56 -left-24 h-96 w-96 rounded-full bg-indigo-200/25 blur-3xl"
-      />
+  const handleQuickCopy = async (event, type, value, successMessage) => {
+    event.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedChannel(type);
+      setToastMessage(successMessage);
+      setTimeout(() => setCopiedChannel(''), 2000);
+    } catch {
+      setToastMessage(`Please copy manually: ${value}`);
+    }
+  };
 
-      {/* Distinct Animated Contact Hero Banner */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-white/75 backdrop-blur-xl">
-        <img
-          src="/images/contact-hero-bg.svg"
-          alt=""
+  return (
+    <main className="animate-page-enter relative min-h-screen overflow-x-clip bg-[#F4F7FB] pb-20">
+      {/* Modern Architectural Mesh Hero with Large Blended Background Mashup */}
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-[#EEF4FF] via-[#F6F9FE] to-[#EAF0FF]">
+        {/* Ambient Radial Mesh Glows */}
+        <div
           aria-hidden="true"
-          className="animate-contact-bg pointer-events-none absolute inset-0 h-full w-full object-cover object-right select-none motion-reduce:animate-none"
+          className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-blue-400/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/78 to-transparent"
+          className="pointer-events-none absolute right-10 -bottom-20 h-96 w-96 rounded-full bg-indigo-400/15 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        {/* Large Seamless Background Illustration Mashup (Zero Border, Dissolved Edges) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 flex w-full items-center justify-end overflow-hidden lg:w-[58%]"
+        >
+          <img
+            src={contactHeroImg}
+            alt=""
+            className="h-[115%] w-full max-w-[760px] object-contain object-right opacity-25 mix-blend-multiply select-none sm:opacity-35 lg:translate-x-4 lg:opacity-95"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#EEF4FF] via-[#F3F7FE]/75 to-transparent lg:via-[#F4F8FE]/25" />
+          <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#EEF2FF]/90 to-transparent" />
+        </div>
+
+        {/* Foreground Hero Copy */}
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-wider text-sky-700 uppercase">
-              <span aria-hidden="true" className="h-0.5 w-5 rounded-full bg-sky-600" />
+            <div className="flex items-center gap-3 text-[11px] font-bold tracking-[0.18em] text-blue-700 uppercase">
+              <span aria-hidden="true" className="h-[2px] w-7 bg-blue-600" />
               <span>{CONTACT_HERO.eyebrow}</span>
             </div>
 
-            <h1 className="mt-3 font-display text-[32px] leading-tight font-bold tracking-tight text-slate-900 sm:text-[40px]">
+            <h1 className="mt-4 font-display text-[34px] leading-[1.12] font-bold tracking-tight text-slate-900 sm:text-[46px]">
               {CONTACT_HERO.title}
             </h1>
 
-            <p className="mt-2.5 text-[14px] leading-relaxed text-slate-600 sm:text-[16px]">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
               {CONTACT_HERO.subtitle}
             </p>
 
-            <div className="mt-5 inline-flex flex-wrap items-center divide-y divide-slate-300/70 rounded-lg border border-slate-300/70 bg-white/45 backdrop-blur-xs sm:divide-x sm:divide-y-0">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] text-slate-700">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                <Headset className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
-                <span>3 Dedicated Desks</span>
-              </div>
+            {/* Primary Quick-Jump Action + Clean Metrics Strip */}
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <button
+                type="button"
+                onClick={scrollToForm}
+                className="inline-flex h-11 items-center gap-2 rounded-tl-2xl rounded-tr-md rounded-br-2xl rounded-bl-md bg-slate-900 px-6 text-[13px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-600"
+              >
+                <span>Raise a Support Ticket</span>
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </button>
 
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] text-slate-700">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                <span>Verified Ticket Queue</span>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-slate-600">
+                <span className="inline-flex items-center gap-1.5 font-medium text-slate-800">
+                  <Headset className="h-4 w-4 text-blue-600" aria-hidden="true" />
+                  3 Dedicated Desks
+                </span>
+                <span aria-hidden="true" className="h-3.5 w-px bg-slate-300" />
+                <span className="inline-flex items-center gap-1.5 font-medium text-slate-800">
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                  12–24h SLA
+                </span>
               </div>
             </div>
           </div>
@@ -104,8 +137,8 @@ export default function ContactPage() {
       </section>
 
       {/* Main Content Container */}
-      <div className="relative mx-auto max-w-[1440px] space-y-8 px-4 pt-8 sm:px-6 lg:px-8">
-        {/* 3 Support Desk Cards */}
+      <div className="mx-auto max-w-[1440px] space-y-9 px-4 pt-9 sm:px-6 lg:px-8">
+        {/* 3 Sculpted Support Desk Cards (Zero Top Border Strip) */}
         <SupportDeskCards
           desks={SUPPORT_DESKS}
           onSelectCategory={handleSelectDeskCategory}
@@ -114,17 +147,25 @@ export default function ContactPage() {
         {/* Direct Official Email & Direct Phone Line Cards */}
         <section aria-label="Direct contact channels">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <button
-              type="button"
+            {/* Official Email Card */}
+            <div
+              role="button"
+              tabIndex={0}
               onClick={() => setDirectAction('email')}
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/90 bg-white/80 p-5 text-left shadow-[0_8px_28px_rgb(15,23,42,0.04)] ring-1 ring-slate-900/5 backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-md hover:ring-blue-500/25"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setDirectAction('email');
+                }
+              }}
+              className="group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-tl-[26px] rounded-tr-xl rounded-br-[26px] rounded-bl-xl border border-slate-200/80 bg-white p-5 text-left shadow-[0_6px_24px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[0_14px_30px_rgba(37,99,235,0.09)] focus-visible:outline-2"
             >
               <div className="flex min-w-0 items-center gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs transition-transform duration-200 group-hover:scale-105 group-hover:rotate-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-tl-2xl rounded-tr-md rounded-br-2xl rounded-bl-md bg-blue-600 text-white shadow-xs transition-transform duration-300 group-hover:scale-105">
                   <AtSign className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                  <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                     {DIRECT_CHANNELS.email.label}
                   </p>
                   <p className="mt-0.5 truncate text-[15px] font-bold text-slate-900 transition-colors group-hover:text-blue-700">
@@ -136,39 +177,89 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600"
-                aria-hidden="true"
-              />
-            </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={(e) =>
+                    handleQuickCopy(
+                      e,
+                      'email',
+                      DIRECT_CHANNELS.email.value,
+                      'Official support email copied to clipboard.'
+                    )
+                  }
+                  aria-label="Copy official email address"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                >
+                  {copiedChannel === 'email' ? (
+                    <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+                <ArrowUpRight
+                  className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
 
-            <button
-              type="button"
+            {/* Direct Phone Card */}
+            <div
+              role="button"
+              tabIndex={0}
               onClick={() => setDirectAction('phone')}
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-white/90 bg-white/80 p-5 text-left shadow-[0_8px_28px_rgb(15,23,42,0.04)] ring-1 ring-slate-900/5 backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/95 hover:shadow-md hover:ring-emerald-500/25"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setDirectAction('phone');
+                }
+              }}
+              className="group relative flex cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-tl-[26px] rounded-tr-xl rounded-br-[26px] rounded-bl-xl border border-slate-200/80 bg-white p-5 text-left shadow-[0_6px_24px_rgba(15,23,42,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_14px_30px_rgba(16,185,129,0.09)] focus-visible:outline-2"
             >
               <div className="flex min-w-0 items-center gap-4">
-                <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-tl-2xl rounded-tr-md rounded-br-2xl rounded-bl-md bg-emerald-600 text-white shadow-xs transition-transform duration-300 group-hover:scale-105">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                  <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                     {DIRECT_CHANNELS.phone.label}
                   </p>
-                  <p className="mt-0.5 truncate text-[15px] font-bold text-slate-900 tabular-nums transition-colors group-hover:text-blue-700">
+                  <p className="mt-0.5 truncate text-[15px] font-bold text-slate-900 tabular-nums transition-colors group-hover:text-emerald-700">
                     {DIRECT_CHANNELS.phone.value}
                   </p>
                   <p className="mt-0.5 text-[12px] text-slate-500">
-                    Click to place a direct call
+                    {DIRECT_CHANNELS.phone.hours}
                   </p>
                 </div>
               </div>
 
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600"
-                aria-hidden="true"
-              />
-            </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={(e) =>
+                    handleQuickCopy(
+                      e,
+                      'phone',
+                      DIRECT_CHANNELS.phone.value,
+                      'Support phone number copied to clipboard.'
+                    )
+                  }
+                  aria-label="Copy support phone number"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+                >
+                  {copiedChannel === 'phone' ? (
+                    <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+                <ArrowUpRight
+                  className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-600"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
           </div>
         </section>
 
