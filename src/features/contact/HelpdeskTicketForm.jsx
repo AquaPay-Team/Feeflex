@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
   Copy,
   Send,
 } from 'lucide-react';
@@ -23,7 +24,7 @@ function generateTicketId() {
 }
 
 /**
- * Production-grade glassmorphic helpdesk ticket submission form with validation and ticket receipt.
+ * Modern sculpted helpdesk ticket submission form with validation and instant ticket receipt.
  */
 export default function HelpdeskTicketForm({
   selectedCategory = '',
@@ -104,13 +105,16 @@ export default function HelpdeskTicketForm({
     <section
       id="helpdesk-ticket-form"
       aria-label="Transmit Secure Helpdesk Request"
-      className="scroll-mt-24 rounded-2xl border border-white/90 bg-white/80 p-6 shadow-[0_8px_32px_rgb(15,23,42,0.05)] ring-1 ring-slate-900/5 backdrop-blur-xl sm:p-8 lg:p-10"
+      className="scroll-mt-24 rounded-tl-[32px] rounded-tr-xl rounded-br-[32px] rounded-bl-xl border border-slate-200/85 bg-white p-6 shadow-[0_6px_24px_rgba(15,23,42,0.03)] sm:p-8 lg:p-10"
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="font-display text-[24px] font-bold tracking-tight text-slate-900 sm:text-[28px]">
+      <div className="border-b border-slate-100 pb-6">
+        <p className="text-[11px] font-bold tracking-[0.16em] text-blue-600 uppercase">
+          Direct Ticket Console
+        </p>
+        <h2 className="mt-1.5 font-display text-[22px] font-bold tracking-tight text-slate-900 sm:text-[26px]">
           {HELPDESK_FORM_COPY.title}
         </h2>
-        <p className="mt-2 text-[14px] leading-relaxed text-slate-600">
+        <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600">
           {HELPDESK_FORM_COPY.subtitle}
         </p>
       </div>
@@ -119,16 +123,18 @@ export default function HelpdeskTicketForm({
         <div
           role="status"
           aria-live="polite"
-          className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/80 p-4 sm:flex-row sm:items-center"
+          className="mt-6 flex flex-col justify-between gap-4 rounded-tl-2xl rounded-tr-lg rounded-br-2xl rounded-bl-lg border border-emerald-200 bg-emerald-50/75 p-4 sm:flex-row sm:items-center"
         >
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
             <div>
               <p className="text-[14px] font-semibold text-slate-900">
-                Ticket Logged: <span className="font-mono text-emerald-700">{submittedTicket.id}</span>
+                Ticket Logged:{' '}
+                <span className="font-mono text-emerald-700">{submittedTicket.id}</span>
               </p>
               <p className="mt-0.5 text-[13px] text-slate-600">
-                Category: {submittedTicket.category} • Confirmation prepared for {submittedTicket.email} ({submittedTicket.createdAt})
+                Category: {submittedTicket.category} • Confirmation prepared for{' '}
+                {submittedTicket.email} ({submittedTicket.createdAt})
               </p>
             </div>
           </div>
@@ -136,7 +142,7 @@ export default function HelpdeskTicketForm({
           <button
             type="button"
             onClick={handleCopyTicketId}
-            className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 text-[12px] font-medium text-slate-700 hover:bg-emerald-50"
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 text-[12px] font-medium text-slate-700 transition-colors hover:bg-emerald-50"
           >
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Copy Ticket ID</span>
@@ -144,14 +150,14 @@ export default function HelpdeskTicketForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="ticket-full-name"
-              className="mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-700 uppercase"
+              className="mb-1.5 block text-[12px] font-semibold text-slate-700"
             >
-              {HELPDESK_FORM_COPY.fields.fullName.label}
+              Registered Full Name
             </label>
             <input
               id="ticket-full-name"
@@ -161,7 +167,7 @@ export default function HelpdeskTicketForm({
               placeholder={HELPDESK_FORM_COPY.fields.fullName.placeholder}
               aria-invalid={Boolean(errors.fullName)}
               aria-describedby={errors.fullName ? 'ticket-full-name-err' : undefined}
-              className="h-11 w-full rounded-xl border border-slate-200/90 bg-white/95 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
             />
             {errors.fullName && (
               <p id="ticket-full-name-err" className="mt-1 text-[12px] text-rose-600">
@@ -173,9 +179,9 @@ export default function HelpdeskTicketForm({
           <div>
             <label
               htmlFor="ticket-email"
-              className="mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-700 uppercase"
+              className="mb-1.5 block text-[12px] font-semibold text-slate-700"
             >
-              {HELPDESK_FORM_COPY.fields.email.label}
+              Active Email Address
             </label>
             <input
               id="ticket-email"
@@ -185,7 +191,7 @@ export default function HelpdeskTicketForm({
               placeholder={HELPDESK_FORM_COPY.fields.email.placeholder}
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'ticket-email-err' : undefined}
-              className="h-11 w-full rounded-xl border border-slate-200/90 bg-white/95 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
             />
             {errors.email && (
               <p id="ticket-email-err" className="mt-1 text-[12px] text-rose-600">
@@ -199,9 +205,9 @@ export default function HelpdeskTicketForm({
           <div>
             <label
               htmlFor="ticket-mobile"
-              className="mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-700 uppercase"
+              className="mb-1.5 block text-[12px] font-semibold text-slate-700"
             >
-              {HELPDESK_FORM_COPY.fields.mobile.label}
+              Associated Mobile Number
             </label>
             <input
               id="ticket-mobile"
@@ -213,7 +219,7 @@ export default function HelpdeskTicketForm({
               placeholder={HELPDESK_FORM_COPY.fields.mobile.placeholder}
               aria-invalid={Boolean(errors.mobile)}
               aria-describedby={errors.mobile ? 'ticket-mobile-err' : undefined}
-              className="h-11 w-full rounded-xl border border-slate-200/90 bg-white/95 px-3.5 text-[14px] text-slate-900 tabular-nums placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 text-[14px] text-slate-900 tabular-nums placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
             />
             {errors.mobile && (
               <p id="ticket-mobile-err" className="mt-1 text-[12px] text-rose-600">
@@ -225,25 +231,31 @@ export default function HelpdeskTicketForm({
           <div>
             <label
               htmlFor="ticket-category"
-              className="mb-1.5 block text-[11px] font-semibold tracking-wider text-slate-700 uppercase"
+              className="mb-1.5 block text-[12px] font-semibold text-slate-700"
             >
-              {HELPDESK_FORM_COPY.fields.category.label}
+              Ticket Classification Category
             </label>
-            <select
-              id="ticket-category"
-              value={activeCategory}
-              onChange={(e) => handleFieldChange('category', e.target.value)}
-              aria-invalid={Boolean(errors.category)}
-              aria-describedby={errors.category ? 'ticket-category-err' : undefined}
-              className="h-11 w-full rounded-xl border border-slate-200/90 bg-white/95 px-3.5 text-[14px] text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
-            >
-              <option value="">{HELPDESK_FORM_COPY.fields.category.placeholder}</option>
-              {TICKET_CATEGORIES.map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                id="ticket-category"
+                value={activeCategory}
+                onChange={(e) => handleFieldChange('category', e.target.value)}
+                aria-invalid={Boolean(errors.category)}
+                aria-describedby={errors.category ? 'ticket-category-err' : undefined}
+                className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/60 pr-10 pl-3.5 text-[14px] text-slate-900 transition-colors focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
+              >
+                <option value="">{HELPDESK_FORM_COPY.fields.category.placeholder}</option>
+                {TICKET_CATEGORIES.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+            </div>
             {errors.category && (
               <p id="ticket-category-err" className="mt-1 text-[12px] text-rose-600">
                 {errors.category}
@@ -256,11 +268,11 @@ export default function HelpdeskTicketForm({
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <label
               htmlFor="ticket-narrative"
-              className="block text-[11px] font-semibold tracking-wider text-slate-700 uppercase"
+              className="block text-[12px] font-semibold text-slate-700"
             >
-              {HELPDESK_FORM_COPY.fields.narrative.label}
+              Request Details or Discrepancy Summary
             </label>
-            <span className="text-[11px] text-slate-400 tabular-nums">
+            <span className="text-[12px] text-slate-400 tabular-nums">
               {form.narrative.length} chars
             </span>
           </div>
@@ -271,7 +283,7 @@ export default function HelpdeskTicketForm({
             placeholder={HELPDESK_FORM_COPY.fields.narrative.placeholder}
             aria-invalid={Boolean(errors.narrative)}
             aria-describedby={errors.narrative ? 'ticket-narrative-err' : undefined}
-            className="min-h-[130px] w-full rounded-xl border border-slate-200/90 bg-white/95 p-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+            className="min-h-[132px] w-full rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:bg-white focus:ring-3 focus:ring-blue-600/10 focus:outline-none"
           />
           {errors.narrative && (
             <p id="ticket-narrative-err" className="mt-1 text-[12px] text-rose-600">
@@ -282,23 +294,23 @@ export default function HelpdeskTicketForm({
 
         <button
           type="submit"
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-tl-2xl rounded-tr-lg rounded-br-2xl rounded-bl-lg bg-blue-600 px-6 text-[15px] font-semibold text-white shadow-xs transition-all duration-200 hover:bg-blue-700"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>{HELPDESK_FORM_COPY.submitLabel}</span>
         </button>
 
-        <div className="rounded-xl border border-amber-200/90 bg-amber-50/75 p-4">
+        <div className="rounded-tl-2xl rounded-tr-lg rounded-br-2xl rounded-bl-lg border border-amber-200/80 bg-amber-50/65 p-4">
           <div className="flex items-start gap-2.5">
             <AlertTriangle
               className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
               aria-hidden="true"
             />
             <div>
-              <p className="text-[13px] font-semibold text-amber-900">
+              <p className="text-[13px] font-semibold text-amber-950">
                 {HELPDESK_FORM_COPY.verificationNote.title}
               </p>
-              <p className="mt-1 text-[12px] leading-relaxed text-amber-800/90">
+              <p className="mt-1 text-[12px] leading-relaxed text-amber-900/85">
                 {HELPDESK_FORM_COPY.verificationNote.body}
               </p>
             </div>
