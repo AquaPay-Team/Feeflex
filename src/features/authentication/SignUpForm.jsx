@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BadgeCheck, CheckCircle2 } from 'lucide-react';
-import { usePublicLayout } from '@/layouts/PublicLayout';
+import { usePublicLayout } from '@/layouts/publicLayoutContext';
 
 const INITIAL_FORM = {
   fullName: '',

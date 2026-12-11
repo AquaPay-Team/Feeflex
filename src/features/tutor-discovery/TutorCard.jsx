@@ -25,6 +25,8 @@ function getInitials(name = '') {
 export default function TutorCard({
   tutor,
   onSelectTutor,
+  onPayTutor,
+  showPay = false,
   isSaved = false,
   onToggleSave,
   isCompared = false,
@@ -32,8 +34,26 @@ export default function TutorCard({
   viewMode = 'list',
 }) {
   const [imgError, setImgError] = useState(false);
+  const subjectOptions = [tutor.subject, tutor.category].filter(
+    (item, idx, arr) => Boolean(item) && arr.indexOf(item) === idx
+  );
+  const [selectedSubject, setSelectedSubject] = useState(subjectOptions[0] || '');
+  const [payAmount, setPayAmount] = useState(String(tutor.monthlyFeeInr || ''));
   const isVerified = tutor.status === 'verified';
   const showPhoto = Boolean(tutor.image) && !imgError;
+
+  const handlePayClick = () => {
+    const parsedAmount = Number(payAmount);
+    const finalAmount =
+      Number.isFinite(parsedAmount) && parsedAmount > 0
+        ? parsedAmount
+        : tutor.monthlyFeeInr;
+    onPayTutor?.({
+      tutor,
+      subject: selectedSubject || tutor.subject,
+      amount: finalAmount,
+    });
+  };
 
   if (viewMode === 'list') {
     return (
@@ -45,6 +65,7 @@ export default function TutorCard({
                 src={tutor.image}
                 alt={`${tutor.name} — ${tutor.subject} tutor`}
                 loading="lazy"
+                decoding="async"
                 onError={() => setImgError(true)}
                 className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
               />
@@ -81,6 +102,13 @@ export default function TutorCard({
               <span className="text-slate-300">•</span>
 
               <span className="text-[12px] font-medium text-blue-700">{tutor.subject}</span>
+
+              {showPay && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  <Check className="h-3 w-3" aria-hidden="true" />
+                  Payments Online
+                </span>
+              )}
             </div>
 
             <h3 className="mt-1 truncate font-display text-[17px] font-bold text-slate-900 transition-colors group-hover:text-blue-600">
@@ -106,58 +134,100 @@ export default function TutorCard({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3 sm:shrink-0 sm:flex-col sm:items-end sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
-          <div className="tabular-nums sm:text-right">
-            <p className="text-[18px] font-bold text-slate-900">
-              {formatINR(tutor.monthlyFeeInr)}
-              <span className="text-[12px] font-normal text-slate-500">/mo</span>
-            </p>
-            {tutor.installmentMonths && (
-              <p className="text-[11px] font-medium text-emerald-700">
-                {tutor.installmentMonths}-mo plan available
+        <div className="flex flex-col items-stretch justify-between gap-3 border-t border-slate-100 pt-3 sm:shrink-0 sm:items-end sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
+          {/* Inline Enter Amount & Subject + Pay Now (shown when navigating via Search Tutors) */}
+          {showPay && (
+            <div className="rounded-xl border border-slate-200/90 bg-slate-50/75 p-2.5">
+              <p className="mb-1.5 text-[10px] font-bold tracking-wider text-[#2E74B5] uppercase">
+                ₹ Enter Amount &amp; Subject
               </p>
-            )}
-          </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <select
+                  aria-label={`Select subject for ${tutor.name}`}
+                  value={selectedSubject}
+                  onChange={(e) => setSelectedSubject(e.target.value)}
+                  className="h-9 max-w-[155px] rounded-md border border-slate-300 bg-white px-2 text-xs font-medium text-slate-800 focus:border-[#012954] focus:outline-none"
+                >
+                  {subjectOptions.map((subj) => (
+                    <option key={subj} value={subj}>
+                      {subj}
+                    </option>
+                  ))}
+                </select>
 
-          <div className="flex items-center gap-1.5">
-            {onToggleCompare && (
+                <div className="relative flex items-center">
+                  <span className="pointer-events-none pl-1.5 text-xs font-semibold text-slate-500">
+                    ₹
+                  </span>
+                  <input
+                    type="number"
+                    min="1"
+                    aria-label={`Payment amount for ${tutor.name}`}
+                    value={payAmount}
+                    onChange={(e) => setPayAmount(e.target.value)}
+                    className="ml-1 h-9 w-24 rounded-md border border-slate-300 bg-white px-2 text-xs font-semibold text-slate-900 tabular-nums focus:border-[#012954] focus:outline-none"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handlePayClick}
+                  className="inline-flex h-9 items-center justify-center rounded-md bg-gradient-to-r from-purple-600 to-blue-500 px-3.5 text-xs font-semibold text-white shadow-[0_4px_14px_rgba(37,99,235,0.22)] transition-all hover:from-purple-700 hover:to-blue-600"
+                >
+                  Pay Now
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div className="flex w-full items-center justify-between gap-3">
+            <div className="tabular-nums">
+              <p className="text-[16px] font-bold text-slate-900">
+                {formatINR(tutor.monthlyFeeInr)}
+                <span className="text-[11px] font-normal text-slate-500">/mo</span>
+              </p>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              {onToggleCompare && (
+                <button
+                  type="button"
+                  onClick={() => onToggleCompare(tutor.id)}
+                  title={isCompared ? 'Remove from compare' : 'Compare tutor'}
+                  aria-pressed={isCompared}
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
+                    isCompared
+                      ? 'border-indigo-600 bg-indigo-600 text-white'
+                      : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:text-slate-700'
+                  }`}
+                >
+                  {isCompared ? <Check className="h-3.5 w-3.5" /> : <GitCompareArrows className="h-3.5 w-3.5" />}
+                </button>
+              )}
+
               <button
                 type="button"
-                onClick={() => onToggleCompare(tutor.id)}
-                title={isCompared ? 'Remove from compare' : 'Compare tutor'}
-                aria-pressed={isCompared}
+                onClick={() => onToggleSave?.(tutor.id)}
+                aria-label={isSaved ? `Remove ${tutor.name} from shortlist` : `Save ${tutor.name} to shortlist`}
+                aria-pressed={isSaved}
                 className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
-                  isCompared
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
+                  isSaved
+                    ? 'border-blue-600 bg-blue-600 text-white'
                     : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:text-slate-700'
                 }`}
               >
-                {isCompared ? <Check className="h-3.5 w-3.5" /> : <GitCompareArrows className="h-3.5 w-3.5" />}
+                <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-white' : ''}`} aria-hidden="true" />
               </button>
-            )}
 
-            <button
-              type="button"
-              onClick={() => onToggleSave?.(tutor.id)}
-              aria-label={isSaved ? `Remove ${tutor.name} from shortlist` : `Save ${tutor.name} to shortlist`}
-              aria-pressed={isSaved}
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
-                isSaved
-                  ? 'border-blue-600 bg-blue-600 text-white'
-                  : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:text-slate-700'
-              }`}
-            >
-              <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-white' : ''}`} aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onSelectTutor(tutor)}
-              className="inline-flex h-8 items-center gap-1 rounded-lg bg-slate-900 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-blue-600"
-            >
-              <span>Profile</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
+              <button
+                type="button"
+                onClick={() => onSelectTutor(tutor)}
+                className="inline-flex h-8 items-center gap-1 rounded-lg bg-slate-900 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-blue-600"
+              >
+                <span>Profile</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -294,14 +364,25 @@ export default function TutorCard({
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => onSelectTutor(tutor)}
-          className="inline-flex h-8 items-center gap-1 rounded-lg bg-slate-900 px-3 text-[12px] font-semibold text-white transition-colors hover:bg-blue-600"
-        >
-          <span>Profile</span>
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
+        <div className="flex items-center gap-1.5">
+          {showPay && (
+            <button
+              type="button"
+              onClick={handlePayClick}
+              className="inline-flex h-8 items-center rounded-lg bg-gradient-to-r from-purple-600 to-blue-500 px-3 text-[12px] font-semibold text-white shadow-[0_4px_14px_rgba(37,99,235,0.22)] transition-all hover:from-purple-700 hover:to-blue-600"
+            >
+              Pay Now
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onSelectTutor(tutor)}
+            className="inline-flex h-8 items-center gap-1 rounded-lg bg-slate-900 px-3 text-[12px] font-semibold text-white transition-colors hover:bg-blue-600"
+          >
+            <span>Profile</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </article>
   );

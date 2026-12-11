@@ -10,19 +10,16 @@ import { useEffect, useRef, useState } from 'react';
  */
 export function useInView({ threshold = 0.12, rootMargin = '0px 0px -40px 0px' } = {}) {
   const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  );
 
   useEffect(() => {
+    if (isVisible) return undefined;
     const node = ref.current;
     if (!node) return undefined;
-
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setIsVisible(true);
-      return undefined;
-    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -36,7 +33,7 @@ export function useInView({ threshold = 0.12, rootMargin = '0px 0px -40px 0px' }
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [threshold, rootMargin]);
+  }, [isVisible, threshold, rootMargin]);
 
   return [ref, isVisible];
 }

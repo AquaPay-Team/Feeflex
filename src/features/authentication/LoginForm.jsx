@@ -8,7 +8,7 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
-import { usePublicLayout } from '@/layouts/PublicLayout';
+import { usePublicLayout } from '@/layouts/publicLayoutContext';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_ATTEMPTS = 5;

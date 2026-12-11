@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { HERO_SLIDES } from '@/data/landingData.js';
 
 const SLIDE_INTERVAL_MS = 2000;
