@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -23,10 +23,7 @@ const POPULAR_CHIPS = [
   { label: 'Online / Home', category: 'Online 1-on-1', location: '' },
 ];
 
-const FEE_OPTIONS = SEARCH_OPTIONS.feeRanges.map((range) => ({
-  value: range,
-  label: range,
-}));
+const FEE_OPTIONS = SEARCH_OPTIONS.feeRanges;
 
 /**
  * Modern hairline-bordered tutor search bar that builds clean query params
@@ -43,15 +40,11 @@ export default function TutorSearchSection({
   const navigate = useNavigate();
   const [category, setCategory] = useState('');
   const [qualification, setQualification] = useState('');
-  const [location, setLocation] = useState(selectedLocation || '');
-  const [fee, setFee] = useState('Any Fee');
-
-  useEffect(() => {
-    setLocation(selectedLocation || '');
-  }, [selectedLocation]);
+  const [fee, setFee] = useState('');
+  const location = selectedLocation || '';
 
   const hasActiveFilters = useMemo(
-    () => Boolean(category || qualification || location || (fee && fee !== 'Any Fee')),
+    () => Boolean(category || qualification || location || fee),
     [category, qualification, location, fee]
   );
 
@@ -65,10 +58,10 @@ export default function TutorSearchSection({
     if (nextLocation) params.set('city', nextLocation);
     if (nextCategory) params.set('category', nextCategory);
     if (nextQualification) params.set('qualification', nextQualification);
-    if (nextFee && nextFee !== 'Any Fee') params.set('fee', nextFee);
+    if (nextFee) params.set('fee', nextFee);
 
     const query = params.toString();
-    navigate(query ? `/tutors?${query}` : '/tutors');
+    navigate(query ? `/search-tutors?${query}` : '/search-tutors');
   };
 
   const handleTutorSearch = (event) => {
@@ -80,7 +73,6 @@ export default function TutorSearchSection({
     const nextCat = chip.category || '';
     const nextLoc = chip.location || '';
     setCategory(nextCat);
-    setLocation(nextLoc);
     onLocationChange(nextLoc);
     navigateToTutors({
       nextCategory: nextCat,
@@ -91,8 +83,7 @@ export default function TutorSearchSection({
   const handleReset = () => {
     setCategory('');
     setQualification('');
-    setLocation('');
-    setFee('Any Fee');
+    setFee('');
     onLocationChange('');
   };
 
@@ -167,7 +158,6 @@ export default function TutorSearchSection({
                     options={SEARCH_OPTIONS.locations}
                     value={location}
                     onChange={(val) => {
-                      setLocation(val);
                       onLocationChange(val);
                     }}
                     icon={<MapPin size={16} strokeWidth={1.9} className="text-violet-600" aria-hidden="true" />}

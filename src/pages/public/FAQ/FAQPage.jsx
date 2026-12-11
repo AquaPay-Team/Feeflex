@@ -3,8 +3,8 @@ import { ChevronDown, HelpCircle } from 'lucide-react';
 import faqArtwork from '@/assets/images/FAQPage.png';
 import Reveal from '@/components/common/Reveal';
 import { FAQ_CATEGORIES, PRIVACY_POLICY_DATA } from '@/data/complianceData';
+import { COMPLIANCE_ICONS } from '@/features/compliance/complianceIcons';
 import {
-  COMPLIANCE_ICONS,
   ComplianceHero,
   GrievanceRedressalCard,
 } from '@/features/compliance/ComplianceSections';

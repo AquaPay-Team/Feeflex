@@ -21,6 +21,7 @@ import TutorFiltersSidebar from '@/features/tutor-discovery/TutorFiltersSidebar'
 import TutorGrid from '@/features/tutor-discovery/TutorGrid';
 import TutorDetailModal from '@/features/tutor-discovery/TutorDetailModal';
 import AddTutorModal from '@/features/tutor-discovery/AddTutorModal';
+import PaymentVerificationModal from '@/features/tutor-discovery/PaymentVerificationModal';
 import { useTutorDiscovery } from '@/features/tutor-discovery/useTutorDiscovery';
 import Pagination from '@/components/ui/Pagination';
 import Toast from '@/components/feedback/Toast';
@@ -28,9 +29,13 @@ import { formatINR } from '@/utils/formatCurrency';
 
 const QUICK_CITIES = ['Delhi', 'Mumbai', 'Jaipur', 'Chennai', 'Ahmedabad'];
 
-export default function TutorsPage() {
+export default function TutorsPage({ enablePayFeature = false }) {
   const [searchParams] = useSearchParams();
   const cityParam = searchParams.get('city') || '';
+  const categoryParam = searchParams.get('category') || '';
+  const qualificationParam = searchParams.get('qualification') || '';
+  const feeParam = searchParams.get('fee') || '';
+  const showPayFeature = enablePayFeature;
 
   const {
     totalTutorCount,
@@ -55,6 +60,7 @@ export default function TutorsPage() {
   const [compareModalOpen, setCompareModalOpen] = useState(false);
   const [addTutorOpen, setAddTutorOpen] = useState(false);
   const [addTutorPrefill, setAddTutorPrefill] = useState(null);
+  const [paymentTarget, setPaymentTarget] = useState(null);
   const [viewMode, setViewMode] = useState('list');
   const [toastMessage, setToastMessage] = useState('');
   const gridTopRef = useRef(null);
@@ -63,8 +69,23 @@ export default function TutorsPage() {
     if (cityParam) {
       updateFilter('locationQuery', cityParam);
     }
+    if (qualificationParam) {
+      updateFilter('qualification', qualificationParam);
+    }
+    if (feeParam) {
+      updateFilter('feeRange', feeParam);
+    }
+    if (categoryParam === 'Home Tutor' || categoryParam === 'Home Tuition') {
+      updateFilter('mode', 'Home Tuition');
+    } else if (categoryParam === 'Online 1-on-1') {
+      updateFilter('mode', 'Online');
+    } else if (categoryParam === 'Test Preparations') {
+      updateFilter('classLevel', 'Competitive Exams');
+    } else if (categoryParam === 'Language') {
+      updateFilter('subject', 'English & Communication');
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cityParam]);
+  }, [cityParam, categoryParam, qualificationParam, feeParam]);
 
   useEffect(() => {
     if (!compareModalOpen) return undefined;
@@ -160,6 +181,16 @@ export default function TutorsPage() {
       key: 'mode',
       label: filters.mode,
       resetValue: 'All Modes',
+    },
+    filters.qualification && {
+      key: 'qualification',
+      label: `Qualification: ${filters.qualification}`,
+      resetValue: '',
+    },
+    filters.feeRange && {
+      key: 'feeRange',
+      label: `Fee: ₹${filters.feeRange}`,
+      resetValue: '',
     },
     filters.verifiedOnly && {
       key: 'verifiedOnly',
@@ -580,6 +611,8 @@ export default function TutorsPage() {
               <TutorGrid
                 tutors={paginatedTutors}
                 onSelectTutor={(tutor) => setSelectedTutor(tutor)}
+                onPayTutor={(payload) => setPaymentTarget(payload)}
+                showPay={showPayFeature}
                 onResetFilters={resetFilters}
                 savedIds={savedIds}
                 onToggleSave={handleToggleSave}
@@ -733,6 +766,19 @@ export default function TutorsPage() {
           onClose={() => setAddTutorOpen(false)}
           onAddTutor={handleAddTutor}
           initialPrefill={addTutorPrefill}
+        />
+      )}
+
+      {showPayFeature && paymentTarget && (
+        <PaymentVerificationModal
+          key={`${paymentTarget.tutor.id}-${paymentTarget.amount}-${paymentTarget.subject}`}
+          payment={paymentTarget}
+          onClose={() => setPaymentTarget(null)}
+          onSuccess={({ tutor, amount }) => {
+            setToastMessage(
+              `Payment of ${formatINR(amount)} to ${tutor.name} verified successfully.`
+            );
+          }}
         />
       )}
 

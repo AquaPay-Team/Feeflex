@@ -3,6 +3,8 @@ import TutorCard from './TutorCard';
 export default function TutorGrid({
   tutors,
   onSelectTutor,
+  onPayTutor,
+  showPay = false,
   onResetFilters,
   savedIds = [],
   onToggleSave,
@@ -43,6 +45,8 @@ export default function TutorGrid({
           key={tutor.id}
           tutor={tutor}
           onSelectTutor={onSelectTutor}
+          onPayTutor={onPayTutor}
+          showPay={showPay}
           isSaved={savedIds.includes(tutor.id)}
           onToggleSave={onToggleSave}
           isCompared={compareIds.includes(tutor.id)}

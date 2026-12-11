@@ -23,4 +23,18 @@ export default defineConfig({
     },
     dedupe: ['react', 'react-dom', 'react-router-dom'],
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/react-router')) return 'router-vendor';
+          if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {
+            return 'react-vendor';
+          }
+          if (id.includes('node_modules/lucide-react')) return 'icons-vendor';
+          return undefined;
+        },
+      },
+    },
+  },
 })
