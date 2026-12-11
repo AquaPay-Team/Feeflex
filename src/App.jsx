@@ -2,17 +2,18 @@
 import { Suspense, lazy, useEffect } from 'react';
 import {
   BrowserRouter,
-  Navigate,
   Route,
   Routes,
   useLocation,
 } from 'react-router-dom';
 
+import ErrorBoundary from '@/components/feedback/ErrorBoundary';
 import PublicLayout from '@/layouts/PublicLayout';
 
 // Public Pages
 const HomePage = lazy(() => import('@/pages/public/Home/HomePage'));
 const TutorsPage = lazy(() => import('@/pages/public/Tutors/TutorsPage'));
+const SearchTutorsPage = lazy(() => import('@/pages/public/Tutors/SearchTutorsPage'));
 const ServicesPage = lazy(() => import('@/pages/public/Services/ServicesPage'));
 const ContactPage = lazy(() => import('@/pages/public/Contact/ContactPage'));
 const AboutPage = lazy(() => import('@/pages/public/About/AboutPage'));
@@ -52,6 +53,9 @@ const SignUpPage = lazy(() =>
 const LoginPage = lazy(() =>
   import('@/pages/auth/Login/LoginPage')
 );
+const NotFoundPage = lazy(() =>
+  import('@/pages/public/NotFound/NotFoundPage')
+);
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -73,19 +77,23 @@ export default function App() {
       <ScrollToTop />
 
       <PublicLayout>
-        <Suspense
-          fallback={
-            <div
-              className="min-h-[60vh]"
-              aria-busy="true"
-              aria-label="Loading page"
-            />
-          }
-        >
-          <Routes>
+        <ErrorBoundary>
+          <Suspense
+            fallback={
+              <div
+                className="flex min-h-[60vh] items-center justify-center"
+                aria-busy="true"
+                aria-label="Loading page"
+              >
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-blue-600" />
+              </div>
+            }
+          >
+            <Routes>
             {/* Main Pages */}
             <Route path="/" element={<HomePage />} />
             <Route path="/tutors" element={<TutorsPage />} />
+            <Route path="/search-tutors" element={<SearchTutorsPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/about-us" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
@@ -128,12 +136,10 @@ export default function App() {
             <Route path="/signin" element={<LoginPage />} />
 
             {/* Fallback */}
-            <Route
-              path="*"
-              element={<Navigate to="/tutors" replace />}
-            />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
-        </Suspense>
+          </Suspense>
+        </ErrorBoundary>
       </PublicLayout>
     </BrowserRouter>
   );

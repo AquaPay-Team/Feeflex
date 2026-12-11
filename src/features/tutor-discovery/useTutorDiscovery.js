@@ -10,10 +10,78 @@ const INITIAL_FILTERS = {
   zone: 'All Zones',
   locationQuery: '',
   mode: 'All Modes',
+  qualification: '',
+  feeRange: '',
   verifiedOnly: false,
   savedOnly: false,
   sortBy: 'featured',
 };
+
+const LOCATION_ALIASES = {
+  bangalore: ['bangalore', 'bengaluru'],
+  bengaluru: ['bengaluru', 'bangalore'],
+  belgaon: ['belgaon', 'belagavi'],
+  belagavi: ['belagavi', 'belgaon'],
+  hubli: ['hubli', 'hubballi'],
+  hubballi: ['hubballi', 'hubli'],
+  'north delhi': ['north delhi', 'delhi'],
+};
+
+function matchesLocation(tutor, normalizedLocation) {
+  if (!normalizedLocation || normalizedLocation === 'india') return true;
+  const locationText = `${tutor.city || ''} ${tutor.zone || ''}`.toLowerCase();
+  const candidates = LOCATION_ALIASES[normalizedLocation] || [normalizedLocation];
+  return candidates.some((term) => locationText.includes(term));
+}
+
+function matchesFeeRange(fee, feeRange) {
+  if (!feeRange) return true;
+  const amount = Number(fee) || 0;
+  switch (feeRange) {
+    case '0-500':
+      return amount >= 0 && amount <= 500;
+    case '501-1000':
+      return amount >= 501 && amount <= 1000;
+    case '1001-2000':
+      return amount >= 1001 && amount <= 2000;
+    case '2001-5000':
+      return amount >= 2001 && amount <= 5000;
+    case '5001-10000':
+      return amount >= 5001 && amount <= 10000;
+    case '10001+':
+      return amount >= 10001;
+    default:
+      return true;
+  }
+}
+
+function matchesQualification(tutor, qualification) {
+  if (!qualification) return true;
+  const norm = qualification.toLowerCase().replace(/\./g, '').trim();
+  const text = [tutor.qualification, tutor.bio, tutor.subject, tutor.category]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+    .replace(/\./g, '');
+  if (text.includes(norm)) return true;
+
+  if (['btech', 'mtech', 'mca'].includes(norm)) {
+    return /computer|software|cloud|data|cyber|qa|database|tech|engineering/.test(text);
+  }
+  if (['bcom', 'mcom', 'mba'].includes(norm)) {
+    return /commerce|accounts|economics|business|finance/.test(text);
+  }
+  if (['bsc', 'msc'].includes(norm)) {
+    return /math|physics|chemistry|science|biology|data/.test(text);
+  }
+  if (['ba', 'ma'].includes(norm)) {
+    return /english|communication|history|language|humanities/.test(text);
+  }
+  if (norm === 'bed') {
+    return /class|school|cbse|icse|tuition|mentor/.test(text);
+  }
+  return false;
+}
 
 const PAGE_SIZE = 12;
 
@@ -105,7 +173,14 @@ export function useTutorDiscovery(initialTutors = []) {
         return false;
       }
 
-      if (filters.mode !== 'All Modes' && tutor.mode !== filters.mode) {
+      if (
+        filters.mode !== 'All Modes' &&
+        tutor.mode !== filters.mode &&
+        !(
+          (filters.mode === 'Online' || filters.mode === 'Home Tuition') &&
+          tutor.mode === 'Hybrid (Online & Home)'
+        )
+      ) {
         return false;
       }
 
@@ -113,11 +188,16 @@ export function useTutorDiscovery(initialTutors = []) {
         return false;
       }
 
-      if (normalizedLocation) {
-        const locationText = `${tutor.city || ''} ${tutor.zone || ''}`.toLowerCase();
-        if (!locationText.includes(normalizedLocation)) {
-          return false;
-        }
+      if (!matchesLocation(tutor, normalizedLocation)) {
+        return false;
+      }
+
+      if (!matchesQualification(tutor, filters.qualification)) {
+        return false;
+      }
+
+      if (!matchesFeeRange(tutor.monthlyFeeInr, filters.feeRange)) {
+        return false;
       }
 
       if (!normalizedQuery) {
@@ -178,6 +258,8 @@ export function useTutorDiscovery(initialTutors = []) {
     if (filters.zone !== 'All Zones') count += 1;
     if (filters.locationQuery.trim()) count += 1;
     if (filters.mode !== 'All Modes') count += 1;
+    if (filters.qualification) count += 1;
+    if (filters.feeRange) count += 1;
     if (filters.verifiedOnly) count += 1;
     if (filters.savedOnly) count += 1;
     return count;

@@ -3,8 +3,8 @@ import { ChevronDown, HelpCircle } from 'lucide-react';
 import faqArtwork from '@/assets/images/FAQPage.png';
 import Reveal from '@/components/common/Reveal';
 import { FAQ_CATEGORIES, PRIVACY_POLICY_DATA } from '@/data/complianceData';
+import { COMPLIANCE_ICONS } from '@/features/compliance/complianceIcons';
 import {
-  COMPLIANCE_ICONS,
   ComplianceHero,
   GrievanceRedressalCard,
 } from '@/features/compliance/ComplianceSections';
@@ -71,7 +71,7 @@ export default function FAQPage() {
                   onClick={() => setSelectedCategory('all')}
                   className={`flex cursor-pointer items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 ${
                     selectedCategory === 'all'
-                      ? 'bg-[#012954] text-white'
+                      ? 'bg-gradient-to-r from-purple-600 to-blue-500 text-white shadow-xs'
                       : 'text-[#5E554A] hover:bg-[#EFE9DF]/60 hover:text-[#1F1B16]'
                   }`}
                 >
@@ -95,7 +95,7 @@ export default function FAQPage() {
                       onClick={() => setSelectedCategory(category.id)}
                       className={`flex cursor-pointer items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 ${
                         active
-                          ? 'bg-[#012954] text-white'
+                          ? 'bg-gradient-to-r from-purple-600 to-blue-500 text-white shadow-xs'
                           : 'text-[#5E554A] hover:bg-[#EFE9DF]/60 hover:text-[#1F1B16]'
                       }`}
                     >

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { usePublicLayout } from '@/layouts/PublicLayout';
+import { usePublicLayout } from '@/layouts/publicLayoutContext';
 import ArticleModal from '@/features/tutor-discovery/components/ArticleModal.jsx';
 import HeroSection from '@/features/tutor-discovery/components/HeroSection.jsx';
 import RecentTutorsSection from '@/features/tutor-discovery/components/RecentTutorsSection.jsx';

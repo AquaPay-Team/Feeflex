@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BadgeCheck, CheckCircle2 } from 'lucide-react';
-import { usePublicLayout } from '@/layouts/PublicLayout';
+import { usePublicLayout } from '@/layouts/publicLayoutContext';
 
 const INITIAL_FORM = {
   fullName: '',
@@ -37,9 +37,9 @@ const TESTIMONIALS = [
 ];
 
 const AVATAR_STACK = [
-  { initials: 'RM', bg: 'from-[#00A8FF] to-[#2563EB]' },
-  { initials: 'RK', bg: 'from-[#2563EB] to-[#7C3AED]' },
-  { initials: 'AA', bg: 'from-[#38BDF8] to-[#8B2CF5]' },
+  { initials: 'RM', bg: 'from-[#000000] to-[#2563EB]' },
+  { initials: 'RK', bg: 'from-[#2563EB] to-[#000000]' },
+  { initials: 'AA', bg: 'from-[#000000] to-[#8B2CF5]' },
 ];
 
 const INPUT_PILL_CLASS =

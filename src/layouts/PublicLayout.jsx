@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ArrowUp,
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { SERVING_AREAS } from '@/data/tutorsData';
 import Toast from '@/components/feedback/Toast';
+import { PublicLayoutContext } from '@/layouts/publicLayoutContext';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -35,12 +36,6 @@ const COMPLIANCE_LINKS = [
   { label: 'Disclaimer', to: '/disclaimer' },
   { label: 'FAQs', to: '/faqs' },
 ];
-
-const PublicLayoutContext = createContext(null);
-
-export function usePublicLayout() {
-  return useContext(PublicLayoutContext);
-}
 
 /**
  * Shared public layout shell with FeeFlex logo navbar, mobile drawer, floating enquiry tab, and footer.
